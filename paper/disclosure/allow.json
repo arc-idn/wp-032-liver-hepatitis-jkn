@@ -1,0 +1,33 @@
+{
+ "tree": [
+  [
+   "code/py/number_register.py",
+   "two million deaths",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p06_results.qmd",
+   "two contacts",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ],
+  [
+   "paper/sections/p06_results.qmd",
+   "two visits",
+   "reviewed 29 Nov 2026: a proportion, category label, definition or method text, not a count of people"
+  ]
+ ],
+ "render": [
+  [
+   "text",
+   "two contacts",
+   "liver contact in ten years, 16.8% make",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ],
+  [
+   "text",
+   "two visits",
+   "outpatient visit, 40.6% contain one or",
+   "reviewed 29 Nov 2026: proportion, category, definition or edition number, not a count of people"
+  ]
+ ]
+}

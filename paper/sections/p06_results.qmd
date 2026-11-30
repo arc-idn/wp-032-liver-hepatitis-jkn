@@ -1,0 +1,582 @@
+# Results {#sec-results}
+
+## RQ1: How many people are served, and what is the burden made of? {#sec-rq1}
+
+### Patients served and the served rate {#sec-rq1-trend}
+
+**JKN served `{python} N.srv24` patients with liver disease in 2024, `{python} N.srv_fold` times the number in 2015, while the served rate per member rose by `{python} N.rate_moving_gain`.** The weighted number of patients served rose from `{python} N.srv15` in 2015 to `{python} N.srv24` in 2024, projected from `{python} N.raw15` and `{python} N.raw24` sample records. On the fixed 2024 membership base, the served rate rose from `{python} N.rate_fixed15` to `{python} N.rate_fixed24` per 100,000 members, a factor of `{python} N.rate_fixed_fold`. Using each year's membership, the served rate rose from `{python} N.rate_moving15` to `{python} N.rate_moving24` per 100,000 members, a factor of `{python} N.rate_moving_fold` (@fig-prev). On the moving base, the served rate rose to `{python} N.rate_moving19` in 2019, fell to `{python} N.rate_moving21` in 2021 and recovered to `{python} N.rate_moving24` in 2024. Projected membership grew by `{python} N.frame_growth` over the decade from `{python} N.members_2015` to `{python} N.members_2024`. Scheme growth therefore accounts for much of the rise in patient numbers.
+
+```{python}
+#| label: fig-prev
+#| fig-cap: "**Patients served per 100,000 members on a fixed and on a moving membership base.** The fixed base is the 2024 membership; the moving base is the membership of each year. Companion: @tbl-prev. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_prev()
+```
+
+**New patients followed the same pattern: a fall in 2020 and 2021, then a rise to the highest value of the period.** First contacts numbered `{python} N.new16` in 2016, `{python} N.new19` in 2019, `{python} N.new21` in 2021 and `{python} N.new24` in 2024 (@fig-inc). The early counts include people already in care before the sample began. JKN started in 2014, so the early counts do not measure new disease.
+
+```{python}
+#| label: fig-inc
+#| fig-cap: "**Patients with a first liver contact, by year.** Bars show projected patients whose first recorded contact falls in the year. Companion: @tbl-inc. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_inc()
+```
+
+### Viral hepatitis and cirrhosis move differently {#sec-rq1-types}
+
+**Viral hepatitis was found `{python} N.hep_fold` times as often in 2024 as in 2015, while the number of patients with cirrhosis rose by only `{python} N.cirr_gain`.** Projected patients with a viral hepatitis code rose from `{python} N.hep15` to `{python} N.hep24`, with a fall in 2020 and 2021. Patients with a cirrhosis code rose from `{python} N.cirr15` to `{python} N.cirr24`; the series is nearly flat across the decade (@fig-hepcirr). The hospital finds viral hepatitis more often and cirrhosis no more often. Among patients present from the first year to the last, annual counts range from `{python} N.stable_min` to `{python} N.stable_max` sample patients. Sample counts are too small to support a trend, so the paper does not interpret the series (@tbl-stable).
+
+```{python}
+#| label: fig-hepcirr
+#| fig-cap: "**Patients with viral hepatitis and with cirrhosis, by year.** Lines show projected patients with each diagnosis in the year. Companion: @tbl-hepcirr. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_hepcirr()
+```
+
+```{python}
+#| label: tbl-stable
+#| tbl-cap: "**Patients present in the sample from the first year, by year.** Unit: people, sample counts and weighted projections as labelled. Members present in the sample from 2015; sample counts are below 110 in every year and the series is not interpreted. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_stable()
+```
+
+### What the burden is made of {#sec-rq1-comp}
+
+**Other chronic liver disease and viral hepatitis make up most of the burden, and one patient in six carries structurally advanced disease.** Other chronic liver disease (K71, K73, K75 to K77) accounts for `{python} N.strata_other` of patients served, viral hepatitis for `{python} N.strata_viral`, cirrhosis and fibrosis for `{python} N.strata_cirr` and hepatic failure for `{python} N.strata_fail` (@fig-strata). The groups are mutually exclusive and patients are grouped by the most severe recorded code, so `{python} N.strata_adv` in the last two groups is the share of patients with structurally advanced disease.
+
+```{python}
+#| label: fig-strata
+#| fig-cap: "**Patients by liver disease group.** Bars show the weighted share of patients in each group. Companion: @tbl-strata. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_strata()
+```
+
+**The record leaves the virus unspecified for almost a third of viral hepatitis patients.** Among viral hepatitis patients, hepatitis B accounts for `{python} N.virus_b`, hepatitis C for `{python} N.virus_c`, both viruses for `{python} N.virus_both` and acute hepatitis A for `{python} N.virus_a`, while `{python} N.virus_unspec` carry the unspecified code (@fig-viral). Recorded hepatitis B outnumbers recorded hepatitis C by between `{python} N.bc_ratio_min` and `{python} N.bc_ratio_max` to one in every year (@tbl-hbvhcv). The ratio is stable enough to describe coding practice. The ratio could change if the large unspecified group differs from patients with specified codes. Records without a named virus cannot show how many patients need treatment for hepatitis B or hepatitis C. Over ten years, the sample contains `{python} N.n_hcv` patients with a recorded hepatitis C code.
+
+```{python}
+#| label: fig-viral
+#| fig-cap: "**Viral hepatitis patients by recorded virus.** Bars show the weighted share of viral hepatitis patients. Companion: @tbl-viral. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_viral()
+```
+
+```{python}
+#| label: tbl-hbvhcv
+#| tbl-cap: "**Recorded hepatitis B and hepatitis C patients, by year.** Unit: people, sample counts. Counted on the four-character code, so both columns exclude the unspecified group. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_hbvhcv()
+```
+
+## RQ2: Who are the patients? {#sec-rq2}
+
+### Age and sex {#sec-rq2-agesex}
+
+**Liver disease in the claims is most common among middle-aged men.** Men make up `{python} N.male_pat` of patients and `{python} N.male_gen` of members. People aged 40 to 59 account for `{python} N.a4059_pat` of patients and `{python} N.a4059_gen` of members, while children under 18 make up `{python} N.u18_pat` of patients and `{python} N.u18_gen` of members (@tbl-table1, @tbl-table1n). Men outnumber women in every age band up to 74 years, especially below 15 years, with a ratio of women to men of `{python} N.fm_0014`. The ratio exceeds one only at 75 years and above, reaching `{python} N.fm_75` (@fig-pyramid, @tbl-fmratio). The largest age band, 45 to 54 years, has `{python} N.age_peak_n` projected patients.
+
+```{python}
+#| label: tbl-table1
+#| tbl-cap: "**Patient characteristics against the general insured population.** Unit: people, weighted national projection. Columns are weighted shares within each population. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_table1()
+```
+
+```{python}
+#| label: tbl-table1n
+#| tbl-cap: "**People behind each column of the characteristics table.** Unit: people, sample counts and weighted projections as labelled. The denominator behind each column of the table of characteristics. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_table1n()
+```
+
+```{python}
+#| label: fig-pyramid
+#| fig-cap: "**Patients by age band and sex.** Bars to the left show women and bars to the right show men. Companion: @tbl-agesex. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_pyramid()
+```
+
+```{python}
+#| label: tbl-fmratio
+#| tbl-cap: "**Women per man among patients, by age band.** Unit: people, weighted national projection. A ratio below one means more men than women are served in the band. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_fmratio()
+```
+
+**The served rate peaks at 40 to 59 years and is lower after 60 years.** The served rate is `{python} N.rate_4059` per 100,000 insured people at 40 to 59 years, `{python} N.rate_60p` at 60 years and above, `{python} N.rate_1839` at 18 to 39 years and `{python} N.rate_u18` below 18 years (@fig-agerate). The denominator is the general insured population in the same sample. The low rate in childhood needs careful reading: a disease that remains silent for years may be present in children without a claim, so the low rate describes claims rather than children.
+
+```{python}
+#| label: fig-agerate
+#| fig-cap: "**Patients served per 100,000 insured people, by broad age band.** Bars show the served rate in four age bands. Companion: @tbl-agerate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_agerate()
+```
+
+**Advanced disease, admission and death all rise with age.** The share of patients with a cirrhosis or hepatic failure code rises from `{python} N.age_cirr_lo` below 15 years to `{python} N.age_cirr_hi` at 75 years and above. The share admitted rises from `{python} N.age_inp_lo` to `{python} N.age_inp_hi`, and the share who died during follow-up rises from `{python} N.age_died_lo` to `{python} N.age_died_hi`, with a plateau after 65 years (@fig-ageprofile). Spending per patient rises less steeply from `{python} N.age_cost_lo` million rupiah below 15 years to `{python} N.age_cost_hi` million at 75 years and above. Competing mortality and reduced access are two explanations for the lower served rate after 60 years, and the claims cannot distinguish between the two. Of patients aged 65 to 74 years, `{python} N.died_6574` died during follow-up.
+
+```{python}
+#| label: fig-ageprofile
+#| fig-cap: "**Severity and spending per patient, by age band.** Panels show the share with cirrhosis, the share admitted, the share who died and spending per patient. Companion: @tbl-ageprofile. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_ageprofile()
+```
+
+### Membership segment and other characteristics {#sec-rq2-seg}
+
+**Subsidised members are under-represented in liver care, and formal-sector workers and self-paying members are over-represented.** Formal-sector workers account for `{python} N.ppu_pat` of patients versus `{python} N.ppu_gen` of members, against `{python} N.apbn_pat` and `{python} N.apbn_gen`, respectively, for nationally subsidised members. The representation index is `{python} N.repr_ppu` for formal-sector workers, `{python} N.repr_pbpu` for self-paying informal members, `{python} N.repr_bp` for non-workers, `{python} N.repr_apbn` for nationally subsidised members and `{python} N.repr_apbd` for regionally subsidised members (@fig-repr). The index is `{python} N.repr_4059` at 40 to 59 years and `{python} N.repr_u18` for children under 18 years. The age pattern follows the disease; the segment pattern appears again from the other direction in the served rates at @sec-rq7: the subsidised half of the membership is under-represented in liver care.
+
+```{python}
+#| label: fig-repr
+#| fig-cap: "**Representation index of patient groups against the insured population.** The vertical line marks an index of one. Companion: @tbl-repr. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_repr()
+```
+
+### Other conditions {#sec-rq2-comorb}
+
+**Hypertension and diabetes are the commonest other conditions recorded among patients with referral claims.** Among the `{python} N.n_rtl` patients with referral claims, hypertension is recorded for `{python} N.cm_ht`, diabetes for `{python} N.cm_dm`, anaemia for `{python} N.cm_an`, ischaemic heart disease for `{python} N.cm_ihd`, tuberculosis for `{python} N.cm_tb`, chronic kidney disease for `{python} N.cm_ckd`, HIV for `{python} N.cm_hiv` and obesity for `{python} N.cm_ob` (@fig-comorb). The case definition cannot separate metabolic liver disease from other chronic liver disease. The diabetes share therefore cannot show how many patients have metabolic liver disease. Claims record obesity for `{python} N.cm_ob` of patients, a coding rate distinct from prevalence. Of the five conditions counted (diabetes, hypertension, ischaemic heart disease, chronic kidney disease and obesity), `{python} N.cc_0` of patients carry none, `{python} N.cc_1` carry one, `{python} N.cc_2` carry two and `{python} N.cc_3` carry three or more (@fig-comorbcount). Empty diagnosis fields do not count as diagnoses, so the share of patients with three or more conditions comes from claim diagnosis rows.
+
+```{python}
+#| label: fig-comorb
+#| fig-cap: "**Other conditions recorded among patients with referral claims.** Bars show the share of the referral-level cohort carrying each condition. Companion: @tbl-comorb. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_comorb()
+```
+
+```{python}
+#| label: fig-comorbcount
+#| fig-cap: "**Patients by number of tracked conditions.** Bars show the share of the referral-level cohort. Companion: @tbl-comorbcount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_comorbcount()
+```
+
+
+## RQ3: Where do patients receive care, and how do they reach the hospital? {#sec-rq3}
+
+### Primary care and the hospital door {#sec-rq3-door}
+
+**Liver disease reaches JKN at the hospital: `{python} N.cov_ref_only` of patients appear only in referral records, and `{python} N.cov_fktp_only` only in primary care.** A further `{python} N.cov_both` appear in both (@fig-flow, @tbl-carelevel). Primary care records a liver diagnosis for `{python} N.n_fktp` sample patients, against `{python} N.n_rtl` at referral level. The mix differs: viral hepatitis accounts for `{python} N.fktp_hep_n` primary care records and other chronic liver disease for `{python} N.fktp_oth_n`, while cirrhosis accounts for `{python} N.fktp_cirr_n` and hepatic failure for `{python} N.fktp_fail_n` (@fig-fktpdx). Primary care is where hepatitis is labelled, and the hospital is where cirrhosis and hepatic failure are managed. Projected primary care contacts rose from `{python} N.fktp15` in 2015 to `{python} N.fktp24` in 2024, a factor of `{python} N.fktp_fold` from a low base (@fig-fktpyear).
+
+```{python}
+#| label: fig-fktpdx
+#| fig-cap: "**Primary-care liver contacts by disease group.** Bars show projected primary-care contacts. Companion: @tbl-fktpdx. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_fktpdx()
+```
+
+```{python}
+#| label: fig-fktpyear
+#| fig-cap: "**Primary-care liver contacts, by year.** Bars show projected primary-care contacts. Companion: @tbl-fktpyear. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_fktpyear()
+```
+
+**More than half of all patients are seen once and do not return.** Of the patients, `{python} N.vis_1` make a single liver contact in ten years, `{python} N.vis_2` make two contacts and `{python} N.vis_10p` make ten or more (@fig-visits). Viral hepatitis patients average `{python} N.vis_mean_hep` contacts and patients with hepatic failure `{python} N.vis_mean_fail`. The averages do not establish lower care needs for hepatic failure. Patients with hepatic failure may not survive to have more contacts (@tbl-visitsgrp).
+
+```{python}
+#| label: fig-visits
+#| fig-cap: "**Patients by number of liver contacts over ten years.** Bars show the weighted share of patients in each band of contacts. Companion: @tbl-visits. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_visits()
+```
+
+```{python}
+#| label: tbl-visitsgrp
+#| tbl-cap: "**Contacts per patient, by disease group.** Unit: people, sample counts and weighted projections as labelled. The mean is weighted; the median and the ninetieth percentile are on sample records. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_visitsgrp()
+```
+
+### Outpatient and inpatient care {#sec-rq3-hosp}
+
+**Admissions make up `{python} N.inp_share` of referral claims, so recorded liver care at hospitals occurs far more often as an admission than as a clinic visit.** Of the `{python} N.n_rule_claims` referral claims meeting the case definition, `{python} N.n_out` are outpatient and `{python} N.n_inp` inpatient (@tbl-setting). Projected outpatient referral contacts rose from `{python} N.rjtl15` in 2015 to `{python} N.rjtl24` in 2024, and projected admissions from `{python} N.ritl15` to `{python} N.ritl24` (@fig-util). The mean stay is `{python} N.los_hep` days for viral hepatitis, `{python} N.los_oth` for other chronic liver disease, `{python} N.los_fail` for hepatic failure and `{python} N.los_cirr` for cirrhosis, so length of stay varies little by disease group (@tbl-losgrp). Mean stays vary more by hospital class, at `{python} N.los_d` days in class D, `{python} N.los_c` in class C, `{python} N.los_b` in class B and `{python} N.los_a` in class A (@fig-losclass, @tbl-losclass). Admissions for decompensated disease run longer, with a mean stay of `{python} N.dec_los_mean` days, a median of `{python} N.dec_los_med` and a ninetieth percentile of `{python} N.dec_los_p90` (@tbl-decomplos). Public facilities account for `{python} N.own_public` of referral claims and private facilities `{python} N.own_private` (@tbl-ownership).
+
+```{python}
+#| label: tbl-setting
+#| tbl-cap: "**Referral claims by setting.** Unit: claims, sample counts and weighted projections as labelled. Outpatient and inpatient referral claims, sample and weighted. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_setting()
+```
+
+```{python}
+#| label: fig-util
+#| fig-cap: "**Projected contacts by level of care and year.** Lines show projected contacts at each level of care. Companion: @tbl-util. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_util()
+```
+
+```{python}
+#| label: tbl-losgrp
+#| tbl-cap: "**Length of stay by disease group.** Unit: admissions, sample counts. Admissions in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_losgrp()
+```
+
+```{python}
+#| label: fig-losclass
+#| fig-cap: "**Mean length of stay by hospital class.** Bars show the mean stay in days. Companion: @tbl-losclass. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_losclass()
+```
+
+```{python}
+#| label: tbl-decomplos
+#| tbl-cap: "**Length of stay in admissions for decompensated disease.** Unit: admissions, sample counts. Admissions in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_decomplos()
+```
+
+```{python}
+#| label: tbl-ownership
+#| tbl-cap: "**Referral claims by facility ownership.** Unit: claims, sample counts and weighted projections as labelled. Public and private facilities, sample and weighted. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_ownership()
+```
+
+### Referral link, referrers, distance and emergency entry {#sec-rq3-ref}
+
+**From 2019, between `{python} N.link_lo` and `{python} N.link_hi` of the hospital claims of liver patients carry a link to a primary care visit, so many patients arrive at the hospital without one.** The three exhibits of this section use all hospital claims of the patients in the cohort, whatever the diagnosis on the claim. Among hospital claims for cohort patients, the share linked to a preceding primary care visit is `{python} N.link_2015` in 2015 and 2016, `{python} N.link_2017` in 2017 and `{python} N.link_2018` in 2018, and lies between `{python} N.link_lo` and `{python} N.link_hi` from 2019 (@fig-refrate). An unpopulated link field in the early years leaves referral status unknown, so the apparent start of gatekeeping in 2018 reflects the data. Hospitals are the largest single referral source at `{python} N.ref_hosp`, ahead of primary health centres at `{python} N.ref_puskesmas` and primary clinics at `{python} N.ref_klinik` (@fig-referrer). A pattern in which hospitals refer more patients than health centres do describes a disease that is already inside the hospital system when it is first labelled.
+
+```{python}
+#| label: fig-refrate
+#| fig-cap: "**Share of hospital claims of cohort patients linked to a primary care visit, by year.** Grey bars mark years that cannot be interpreted. Companion: @tbl-refrate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_refrate()
+```
+
+```{python}
+#| label: fig-referrer
+#| fig-cap: "**Hospital claims of cohort patients by type of referring facility.** Bars show the share of claims. Companion: @tbl-referrer. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_referrer()
+```
+
+**Referral stays local, and emergency entry fell as outpatient volume grew.** Of `{python} N.refgeo_tot` inpatient claims of cohort patients with a resolvable referring facility, `{python} N.ref_same_kab` stay within the patient's district, `{python} N.ref_cross_kab` cross a district boundary and `{python} N.ref_cross_prov` cross a province boundary (@tbl-refgeo). Emergency entry fell from `{python} N.igd15` of liver referral claims in 2015 to `{python} N.igd24` in 2024 (@fig-emerg), while the number of outpatient referral claims grew, so denominator growth may explain part of the fall. In the participant file, `{python} N.mf_same_prov` of the `{python} N.mf_tot` cohort member records with a registered primary care facility list a facility in the province of residence and `{python} N.mf_same_kab` in the district of residence, with registration outside the home district concentrated in a few provinces (@tbl-mfgeo, @fig-mfprov).
+
+```{python}
+#| label: tbl-refgeo
+#| tbl-cap: "**Distance of referral: same district, other district and other province.** Unit: referral events, sample counts. Inpatient claims of cohort patients with a resolvable referring facility, whatever the diagnosis; sample records. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_refgeo()
+```
+
+```{python}
+#| label: fig-emerg
+#| fig-cap: "**Emergency entry among referral claims, by year.** Bars show the share of referral claims. Companion: @tbl-emerg. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_emerg()
+```
+
+```{python}
+#| label: tbl-mfgeo
+#| tbl-cap: "**Participant records registered with a primary care facility in the same province and district.** Unit: people, sample counts. Participant records of cohort members in the sample, across the editions of the participant file. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_mfgeo()
+```
+
+```{python}
+#| label: fig-mfprov
+#| fig-cap: "**Members registered in their own district, by province.** Bars show the share of members registered in the home district. Companion: @tbl-mfprov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_mfprov()
+```
+
+## RQ4: How advanced is the disease, and what follows? {#sec-rq4}
+
+### Stage at first record {#sec-rq4-stage}
+
+**More than half of the recorded cirrhosis already carries a marker of decompensation.** Of `{python} N.n_cirr` patients with a cirrhosis or hepatic failure code, `{python} N.n_decomp` also carry at least one decompensation marker, or `{python} N.pct_decomp` (@tbl-decomp). The markers are gastrointestinal haemorrhage in `{python} N.mk_gi` patients, ascites in `{python} N.mk_asc`, hepatic failure or encephalopathy in `{python} N.mk_hf`, oesophageal varices in `{python} N.mk_var` and hepatorenal syndrome in `{python} N.mk_hrs` (@fig-decompmark). Compensated cirrhosis is found by looking for it, in people known to be at risk, and the record contains a decompensated majority. The record therefore describes a system that records cirrhosis when the disease declares itself, and the claims do not show how many patients with compensated cirrhosis have never been tested.
+
+```{python}
+#| label: tbl-decomp
+#| tbl-cap: "**Patients with cirrhosis or hepatic failure and a decompensation marker.** Unit: people, sample counts. A patient is decompensated when at least one marker is recorded. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_decomp()
+```
+
+```{python}
+#| label: fig-decompmark
+#| fig-cap: "**Decompensation markers among patients with cirrhosis or hepatic failure.** Bars show patients carrying each marker. Companion: @tbl-decompmark. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_decompmark()
+```
+
+**Admissions with a decompensation marker rose faster than the number of patients with cirrhosis.** Admissions carrying a marker rose from `{python} N.dec_adm15` in 2015 to `{python} N.dec_adm24` in 2024, and the number of patients with such admissions rose from `{python} N.dec_pts15` to `{python} N.dec_pts24`, while the cirrhosis population rose by `{python} N.cirr_gain` (@fig-decompyear). The share of recorded cirrhosis that decompensates within a year has therefore risen in the record. The system may be finding cirrhosis later or may be recording decompensation markers more completely. Both readings are consistent with the data, and the claims cannot distinguish between the two. More complete recording is the more conservative reading, and the paper bases the argument on the level of decompensation alone.
+
+```{python}
+#| label: fig-decompyear
+#| fig-cap: "**Admissions with a decompensation marker and the patients behind them, by year.** Lines show sample admissions and patients. Companion: @tbl-decompyear. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_decompyear()
+```
+
+### After admission and during follow-up {#sec-rq4-outcome}
+
+**Admissions for decompensated disease end in the death of the patient in `{python} N.cfr_pct` of cases.** Of `{python} N.cfr_adm` admissions for decompensated liver disease, `{python} N.cfr_death` ended in death, a case fatality of `{python} N.cfr_pct`, against `{python} N.cfr_all_pct` across all `{python} N.cfr_all_n` liver admissions (@tbl-cfr). Case fatality comes from discharge status and excludes deaths after discharge. The claims do not show whether the patients were offered transplantation or palliation.
+
+```{python}
+#| label: tbl-cfr
+#| tbl-cap: "**Deaths among admissions for decompensated disease and among all liver admissions.** Unit: admissions, sample counts. Death is the discharge status coded as death, which excludes patients who died after discharge. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_cfr()
+```
+
+**Patients with cirrhosis or hepatic failure die `{python} N.mort_ratio` times as often as viral hepatitis patients without cirrhosis.** During follow-up, `{python} N.mort_cirr` of patients with cirrhosis or hepatic failure died, against `{python} N.mort_hep` of viral hepatitis patients without cirrhosis and `{python} N.mort_oth` of patients with other chronic liver disease (@fig-mortgrp). The crude proportions give the share of patients with a year of death in the membership record, without censoring at the end of membership or equal time at risk for late entrants, so the figures do not constitute a survival analysis. The two sources give different death counts. The discharge status records `{python} N.death_inh24` sample deaths in 2024 and the membership record `{python} N.death_mem24` (@fig-mortyear, @tbl-mortmember). The discharge status records only deaths in the hospital bed, and the membership record captures deaths regardless of place but does not record cause of death. The paper keeps the sources separate, using discharge status when the denominator is an admission and the membership record when the denominator is a person.
+
+```{python}
+#| label: fig-mortgrp
+#| fig-cap: "**Death during follow-up by disease group.** Bars show the share of patients who died. Companion: @tbl-mortgrp. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_mortgrp()
+```
+
+```{python}
+#| label: fig-mortyear
+#| fig-cap: "**Deaths by year from two sources.** Lines show sample deaths from each source. Companion: @tbl-mortyear, @tbl-mortmember. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_mortyear()
+```
+
+```{python}
+#| label: tbl-mortmember
+#| tbl-cap: "**Deaths in the membership record, by year.** Unit: deaths, sample counts and weighted projections as labelled. All-cause deaths recorded in the membership file among cohort members; populated for recent snapshot years only. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_mortmember()
+```
+
+### From hepatitis to cirrhosis {#sec-rq4-prog}
+
+**The median interval between a hepatitis code and a cirrhosis code is `{python} N.prog_days` days, so most patients with both codes are recorded with both in one episode of care.** Of `{python} N.n_viral` patients with a viral hepatitis code, `{python} N.prog_n` also carry a cirrhosis code, or `{python} N.prog_pct` (@tbl-progression). The interval indicates that the two codes usually appear together or close in time and does not measure time to progression. The share is best read as the share of recorded hepatitis patients who already had cirrhosis when the system recorded them, and not as an incidence of progression under care. Of the `{python} N.n_cohort` cohort patients, `{python} N.hcc_n` also carry a liver cancer code, or `{python} N.hcc_pct` (@tbl-hcc).
+
+```{python}
+#| label: tbl-progression
+#| tbl-cap: "**Hepatitis patients who also carry a cirrhosis code.** Unit: people, sample counts. The interval is the time between the first hepatitis code and the first cirrhosis code. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_progression()
+```
+
+```{python}
+#| label: tbl-hcc
+#| tbl-cap: "**Cohort patients who also carry a liver cancer code.** Unit: people, sample counts. Liver cancer is outside the case definition and is cross-referenced only. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_hcc()
+```
+
+### Specialist monitoring and continuity {#sec-rq4-monitor}
+
+**Many hepatitis patients have no specialist outpatient visit in a year, and few have the pattern that continuous treatment would produce.** The claims record no medicine names. The closest observable proxy for treatment is annual specialist outpatient visits per hepatitis patient. Of `{python} N.mon_py` hepatitis patient-years, `{python} N.mon_0` contain no specialist outpatient visit, `{python} N.mon_12` contain one or two visits, `{python} N.mon_35` three to five, `{python} N.mon_611` six to eleven and `{python} N.mon_12p` twelve or more (@fig-monitorband, @tbl-monitor). Among patient-years with at least one visit, the mean is `{python} N.mon_mean` visits, the median is `{python} N.mon_median` and the share with three or more visits is `{python} N.mon_ge3_visit`. Against the global goal of ending viral hepatitis [@whoghss2022], only `{python} N.mon_12p` of patient-years have twelve visits or more, the contact pattern monitored treatment requires; the claims cannot show whether patients without visits were treated elsewhere.
+
+```{python}
+#| label: tbl-monitor
+#| tbl-cap: "**Specialist outpatient visits per hepatitis patient-year.** Unit: patient-years, sample counts. Patient-years of hepatitis patients in the sample; the mean, the median and the share with three or more visits are computed among patient-years with at least one visit. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_monitor()
+```
+
+```{python}
+#| label: fig-monitorband
+#| fig-cap: "**Hepatitis patient-years by number of specialist outpatient visits.** Bars show patient-years in each band. Companion: @tbl-monitorband. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_monitorband()
+```
+
+**Contacts are dense inside an episode and sparse between episodes.** Across `{python} N.gap_n` pairs of consecutive contacts, the median gap is `{python} N.gap_med` days and `{python} N.gap_gt365` of gaps exceed a year (@tbl-gap). A median of under three weeks describes patients inside an episode of acute care and not patients on a maintenance schedule.
+
+```{python}
+#| label: tbl-gap
+#| tbl-cap: "**Time between consecutive liver contacts.** Unit: pairs of contacts, sample counts. Pairs of consecutive contacts of the same patient in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_gap()
+```
+
+
+## RQ5: Where do patients live? {#sec-rq5}
+
+### Islands and provinces {#sec-rq5-geo}
+
+**The served rate is highest in Java and Sulawesi and lowest in Maluku and Papua, with a spread of `{python} N.island_spread` times between islands.** The served rate is `{python} N.isl_jawa` per 100,000 members in Java and `{python} N.isl_sulawesi` in Sulawesi, `{python} N.isl_kalimantan` in Kalimantan, `{python} N.isl_sumatera` in Sumatra, `{python} N.isl_balinusra` in Bali and Nusa Tenggara and `{python} N.isl_malukupapua` in Maluku and Papua (@fig-island, @tbl-islandprofile). Sumatra has a lower served rate than Kalimantan and the highest share of deaths among patients with cirrhosis, `{python} N.cirr_death_sumatera` against `{python} N.cirr_death_mp` in Maluku and Papua (@tbl-deathisland). The data cannot show whether fewer people reach care in Sumatra or whether patients who reach care arrive later.
+
+```{python}
+#| label: fig-island
+#| fig-cap: "**Served rate by island group.** Bars show patients served per 100,000 members. Companion: @tbl-island. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_island()
+```
+
+```{python}
+#| label: tbl-islandprofile
+#| tbl-cap: "**Disease severity, admission, death and spending by island group.** Unit: people, weighted national projection. Island is taken from the participant record; the group of unresolved island is retained; spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_islandprofile()
+```
+
+**The spread between provinces is wider than the spread between islands.** On the participant province, the served rate runs from `{python} N.prov_max_rate` per 100,000 in `{python} N.prov_max_name` to `{python} N.prov_min_rate` in `{python} N.prov_min_name`, a factor of `{python} N.prov_spread`, followed by `{python} N.prov_2_name` at `{python} N.prov_2_rate`, `{python} N.prov_3_name` at `{python} N.prov_3_rate` and `{python} N.prov_4_name` at `{python} N.prov_4_rate` (@fig-mapprov, @tbl-provrate). Provinces within an island differ as much as islands do. A high served rate need not coincide with a high share of cirrhosis. In the claims, `{python} N.prov_max_name` has the highest served rate and a cirrhosis share of `{python} N.prov_max_cirr`, while Jawa Tengah combines a high served rate with a cirrhosis share of `{python} N.prov_jateng_cirr`. Provinces with fewer than 30 sample patients are suppressed, and `{python} N.supp_prov` is the only province below the threshold, with `{python} N.supp_n` patients.
+
+```{python}
+#| label: fig-mapprov
+#| fig-cap: "**Served rate by province.** Province is taken from the participant record, so the 2017 and 2018 transposition does not enter; grey provinces are suppressed or absent. Companion: @tbl-provrate. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_mapprov()
+```
+
+```{python}
+#| label: tbl-provrate
+#| tbl-cap: "**Patients served and their profile, by province.** Unit: people, weighted national projection. Provinces with fewer than 30 sample patients are suppressed; spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_provrate()
+```
+
+### What the province correction changes {#sec-rq5-fix}
+
+**Taking province from the participant record changes the served rate of every province, mostly by less than three per cent, and lowers the rate of the provinces that host referral hospitals.** The largest changes occur in `{python} N.chg1_name` at `{python} N.chg1_pct`, `{python} N.chg2_name` at `{python} N.chg2_pct` and `{python} N.chg3_name` at `{python} N.chg3_pct` (@fig-provcmp, @tbl-provcmp). The transposition of codes directly changes the rate for Papua Barat. The other changes are consistent with the `{python} N.prov_disagree` of patients whose claim province differs from the participant province for ordinary reasons, chiefly treatment away from home. Treating claim province as province of residence tends to inflate the served rate of the provinces that host referral hospitals. The participant record and the claims place `{python} N.prov_agree` of patients in the same province. Differences arise from the code transposition, moving `{python} N.papua_91to94` patients from code 91 to code 94 and `{python} N.papua_94to91` the other way, and from treatment away from home (@tbl-papuareassign, @tbl-provagree).
+
+```{python}
+#| label: fig-provcmp
+#| fig-cap: "**Change in the served rate when province comes from the participant record.** Bars show the per cent change in the rate for each province. Companion: @tbl-provcmp. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_provcmp()
+```
+
+```{python}
+#| label: tbl-provcmp
+#| tbl-cap: "**Served rate by province under the claim province and the participant province.** Unit: provinces, weighted national projection. Ordered by the size of the change; blank rows are provinces present in only one of the two constructions. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_provcmp()
+```
+
+```{python}
+#| label: tbl-papuareassign
+#| tbl-cap: "**Papua and Papua Barat: province in the claims against province in the participant record.** Unit: people, sample counts. The twelve largest combinations; rows off the diagonal are patients the two sources place differently. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_papuareassign()
+```
+
+```{python}
+#| label: tbl-provagree
+#| tbl-cap: "**Agreement between the claim province and the participant province.** Unit: people, sample counts. Patients in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_provagree()
+```
+
+### Where advanced disease concentrates and how well districts are covered {#sec-rq5-adv}
+
+**The rate of cirrhosis per 100,000 members is highest in West Sumatra, and the ordering differs from the ordering of the overall served rate.** The rate is `{python} N.cp1_rate` in `{python} N.cp1_name`, `{python} N.cp2_rate` in `{python} N.cp2_name`, `{python} N.cp3_rate` in `{python} N.cp3_name` and `{python} N.cp4_rate` in `{python} N.cp4_name` (@fig-cirrmap). The table uses claim province. One reading is that a high cirrhosis rate relative to the overall liver rate may reflect late recording of liver disease in a province. The claims do not establish late recording. The sample resolves to `{python} N.n_dist` districts with a median of `{python} N.dist_median` patients per district, and `{python} N.dist_lt100` districts hold fewer than 100 sample patients and `{python} N.dist_lt30` fewer than 30. The analysis computes district rates without interpreting the rates because a two-digit numerator reflects sampling more than the district (@tbl-district).
+
+```{python}
+#| label: fig-cirrmap
+#| fig-cap: "**Patients with cirrhosis or hepatic failure per 100,000 members, by province.** Grey provinces are suppressed for small numbers. Companion: @tbl-cirrprov. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_cirrmap()
+```
+
+```{python}
+#| label: tbl-district
+#| tbl-cap: "**Coverage of districts by the sample.** Unit: districts, sample counts. District rates are computed and are not interpreted. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_district()
+```
+
+## RQ6: What does JKN pay for liver disease? {#sec-rq6}
+
+### Spending and its drivers {#sec-rq6-spend}
+
+**JKN paid `{python} N.spend_total_t` for liver disease over ten years on the verified amount, and the annual amount rose from `{python} N.spend15_b` in 2015 to `{python} N.spend24_b` in 2024.** Spending fell in 2020 and 2021 to `{python} N.spend20_b` and `{python} N.spend21_b`, and then rose steeply, so the amount in 2024 is `{python} N.spend_vs19` above the amount in 2019 (@fig-costyear, @tbl-costyear). Nominal spending was lowest in 2021. For a disease with admissions that cannot easily be deferred, low spending may reflect care missed rather than lower costs. No amount is adjusted for inflation. Cirrhosis and hepatic failure account for between `{python} N.cirr_share_min` and `{python} N.cirr_share_max` of spending across the decade, `{python} N.cirr_share15` in 2015 and `{python} N.cirr_share24` in 2024, and account for `{python} N.cirr_total_b` of the ten-year total, or `{python} N.cirr_share_all`, from `{python} N.strata_adv` of the patients (@tbl-cirrcost).
+
+```{python}
+#| label: fig-costyear
+#| fig-cap: "**Projected spending by year.** Bars show spending in trillion rupiah on the verified amount. Companion: @tbl-costyear, @tbl-costclaimed. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_costyear()
+```
+
+```{python}
+#| label: tbl-cirrcost
+#| tbl-cap: "**Spending on cirrhosis and hepatic failure, by year.** Unit: claims, weighted national projection. Spending is the verified amount, projected with the participant weight. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_cirrcost()
+```
+
+**The cost of an average contact fell while the number of people served and the number of contacts per patient rose, so volume drives the growth in spending.** With 2015 set to 100, the 2024 index is `{python} N.idx_total` for spending, `{python} N.idx_patients` for the number of people served, `{python} N.idx_visits` for contacts per patient and `{python} N.idx_cpv` for the cost of an average contact (@fig-decomp2). The cost of a contact fell by `{python} N.cpv_fall` in nominal terms across the decade while the number of contacts rose by a factor of `{python} N.vol_fold`. The mean cost of a referral claim fell from `{python} N.claim_mean15` million rupiah in 2015 to `{python} N.claim_mean24` million in 2024, a fall of `{python} N.claim_fall`. Outpatient contacts grew faster than admissions, so the change in mix lowered the average claim cost while total spending rose.
+
+```{python}
+#| label: fig-decomp2
+#| fig-cap: "**Indices of spending, patients, contacts per patient and cost per contact.** Lines show indices with 2015 equal to 100. Companion: @tbl-decomp2. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_decomp2()
+```
+
+### Where the money goes {#sec-rq6-where}
+
+**Admissions take `{python} N.inp_spend_share` of spending, although admissions are only `{python} N.inp_claim_share` of claims.** Inpatient care accounts for `{python} N.sp_inp_b` of the `{python} N.sp_all_b` total and outpatient liver care for `{python} N.sp_out_b`, or `{python} N.out_spend_share` (@fig-costsetting, @tbl-costsetting). The mean inpatient claim costs between `{python} N.mean_inp_lo` and `{python} N.mean_inp_hi` million rupiah, and the mean outpatient claim `{python} N.mean_out` rupiah. Outpatient care is where hepatitis is monitored and treated, and `{python} N.out_spend_share` of liver spending goes into outpatient care against `{python} N.inp_spend_share` into admissions; the claims cannot show whether more outpatient care would change the number of admissions.
+
+```{python}
+#| label: fig-costsetting
+#| fig-cap: "**Spending by setting and disease group.** Bars show projected spending in billion rupiah. Companion: @tbl-costsetting. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_costsetting()
+```
+
+**Cirrhosis and hepatic failure take a larger share of spending than of patients, and viral hepatitis is the largest single group.** Viral hepatitis accounts for `{python} N.sg_hep_cost` of spending from `{python} N.strata_viral` of patients, other chronic liver disease `{python} N.sg_oth_cost` from `{python} N.strata_other`, and cirrhosis and hepatic failure together `{python} N.sg_adv_cost` from `{python} N.strata_adv`. Mean spending per patient runs from `{python} N.sg_lo_mean` million rupiah for `{python} N.sg_lo_name` to `{python} N.sg_hi_mean` million for `{python} N.sg_hi_name` (@fig-costgrp). Viral hepatitis accounts for the largest share of spending, and many hepatitis patient-years contain no specialist visit (@sec-rq4-monitor), so the spending does not appear to secure continuity of specialist visits.
+
+```{python}
+#| label: fig-costgrp
+#| fig-cap: "**Spending by disease group.** Bars show the share of spending and the share of patients in each group. Companion: @tbl-costgrp. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_costgrp()
+```
+
+### Concentration and the price of an admission {#sec-rq6-conc}
+
+**The top tenth of patients by spending carries `{python} N.pareto_10` of liver spending.** The top one per cent of patients account for `{python} N.pareto_1` of spending, the top five per cent for `{python} N.pareto_5`, the top tenth for `{python} N.pareto_10` and the top fifth for `{python} N.pareto_20` (@fig-lorenz, @tbl-pareto). The largest single case-mix group by spending is the general chronic disease group, followed by the non-tumour liver disorder groups, recorded in three grades under two spellings and together accounting for `{python} N.nt_bil` billion rupiah across `{python} N.nt_claims` claims (@tbl-cbg). Long-term mechanical ventilation ranks among the fifteen largest groups, with `{python} N.vent_claims` claims at `{python} N.vent_mean` million rupiah each.
+
+```{python}
+#| label: fig-lorenz
+#| fig-cap: "**Concentration of spending among patients.** The curve shows the cumulative share of spending against the cumulative share of patients, ordered from the lowest to the highest spending. Companion: @tbl-pareto. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_lorenz()
+```
+
+```{python}
+#| label: tbl-cbg
+#| tbl-cap: "**Largest case-mix groups by spending.** Unit: claims, sample counts and weighted projections as labelled. Spending is the verified amount; entries that are bare numbers are numeric case-mix codes carried from the years before the field became descriptive, and are retained. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_cbg()
+```
+
+**An admission for cirrhosis or hepatic failure became more expensive while the average liver claim became cheaper.** The mean cost of an admission for cirrhosis or hepatic failure rose from `{python} N.adm_mean15` million rupiah in 2015 to `{python} N.adm_mean24` million in 2024, a rise of `{python} N.adm_rise`, while the mean cost of a liver claim overall fell by `{python} N.claim_fall` (@fig-cirradm). The claimed amount (before verification) and the verified amount differ by at most `{python} N.claimed_diff_max` in any year. The comparison appears in @tbl-costclaimed.
+
+```{python}
+#| label: fig-cirradm
+#| fig-cap: "**Mean cost of an admission for cirrhosis or hepatic failure, by year.** Bars show the mean cost in million rupiah. Companion: @tbl-cirradm. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_cirradm()
+```
+
+
+## RQ7: How equal are access, care and outcomes across membership segments? {#sec-rq7}
+
+### Reaching care {#sec-rq7-reach}
+
+**The served rate is `{python} N.seg_ratio` times higher among self-paying informal members than among nationally subsidised members.** The number of patients served per 1,000 members is `{python} N.seg_pbpu` among self-paying informal members, `{python} N.seg_bp` among non-workers, `{python} N.seg_ppu` among formal-sector workers, `{python} N.seg_apbn` among nationally subsidised members and `{python} N.seg_apbd` among regionally subsidised members (@fig-seggrad, @tbl-segrate). The rate of patients with cirrhosis or hepatic failure per 100,000 members follows the same order, from `{python} N.segc_pbpu` among self-paying informal members to `{python} N.segc_apbd` among regionally subsidised members, with a spread of `{python} N.segc_ratio` times (@tbl-segcirr). The table cannot establish whether the poor have less cirrhosis. The ordering is one of access: whichever way the rate is arranged, the subsidised segments are served less per member, and the claims cannot say whether the difference reflects need, access or both.
+
+```{python}
+#| label: fig-seggrad
+#| fig-cap: "**Served rate and cirrhosis rate by membership segment.** Panels show patients served per 1,000 members and patients with cirrhosis or hepatic failure per 100,000 members. Companion: @tbl-segrate, @tbl-segcirr. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_seggrad()
+```
+
+```{python}
+#| label: tbl-segrate
+#| tbl-cap: "**Patients served per 1,000 members, by membership segment.** Unit: people, weighted national projection. Weighted national projection. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_segrate()
+```
+
+```{python}
+#| label: tbl-segcirr
+#| tbl-cap: "**Patients with cirrhosis or hepatic failure per 100,000 members, by membership segment.** Unit: people, weighted national projection. Weighted national projection. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_segcirr()
+```
+
+### Advanced disease, admission and death among patients {#sec-rq7-need}
+
+**Among patients, advanced disease, admission and death are more common in the subsidised segments and among non-workers, and least common among formal-sector workers.** The weighted share of patients with a cirrhosis or hepatic failure code is `{python} N.ci_g_cirr_ppu` among formal-sector workers, against `{python} N.ci_g_cirr_apbn` among nationally subsidised members and `{python} N.ci_g_cirr_bp` among non-workers, and the weighted share admitted is `{python} N.ci_g_inp_ppu` against `{python} N.ci_g_inp_apbn` (@tbl-cigroups). The share who died during follow-up is `{python} N.ci_g_died_ppu` among formal-sector workers and between `{python} N.ci_g_died_lo` and `{python} N.ci_g_died_hi` in the other four segments. A negative concentration index means a patient characteristic is concentrated among the lower-ranked segments. The index is `{python} N.ci_cirr` for having a cirrhosis or hepatic failure code, `{python} N.ci_inp` for admission and `{python} N.ci_died` for death during follow-up (@fig-ci, @tbl-ci).
+
+```{python}
+#| label: tbl-cigroups
+#| tbl-cap: "**Weighted share of patients with each characteristic, by membership segment.** Weighted shares among patients, the group means behind the concentration indices; spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_cigroups()
+```
+
+```{python}
+#| label: fig-ci
+#| fig-cap: "**Concentration indices of need and care over the five membership segments.** Grey bars measure need and rust bars measure care; the index of care in two or more years is drawn as a range between its two readings. Companion: @tbl-ci, @tbl-cigroups. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_ci()
+```
+
+```{python}
+#| label: tbl-ci
+#| tbl-cap: "**Concentration indices of need and care over the five membership segments.** Unit: people, weighted national projection. The segments are ranked from nationally subsidised, through regionally subsidised, non-worker and self-paying informal, to formal-sector worker; a positive value means concentration among the higher-ranked segments. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_ci()
+```
+
+### Specialist care once diagnosed {#sec-rq7-care}
+
+**Specialist monitoring is mildly concentrated among the higher-ranked segments, and care once diagnosed is not equal.** Among the `{python} N.mon_n` hepatitis patients, the share reaching three or more specialist outpatient visits is `{python} N.monseg_pbpu` of self-paying informal members, `{python} N.monseg_ppu` of formal-sector workers, `{python} N.monseg_bp` of non-workers, `{python} N.monseg_apbd` of regionally subsidised members and `{python} N.monseg_apbn` of nationally subsidised members (@tbl-monseg). After adjustment for age, sex and island, the odds of reaching three or more visits are `{python} N.or_mon_pbpu` times higher for self-paying informal members and `{python} N.or_mon_ppu` times higher for formal-sector workers than for nationally subsidised members, with intervals excluding one by a wide margin, and `{python} N.or_mon_apbd` times higher for regionally subsidised members (@fig-monmodel, @tbl-monmodel). The concentration index of three or more specialist visits among all patients is `{python} N.ci_mon`, and the concentration curve lies below the diagonal: nationally subsidised members are `{python} N.cc_apbn_pop` of members and `{python} N.cc_apbn_ind` of monitored patients, and adding regionally subsidised members brings `{python} N.cc_apbd_pop` of members and `{python} N.cc_apbd_ind` of monitoring (@fig-cccurve). The concentration index of spending per patient is `{python} N.ci_cost`, close to zero, and the index of care in two or more years ranges from `{python} N.ci_multi_lo` to `{python} N.ci_multi_hi` under the two readings in @tbl-ci. Diagnosis alone does not equalise treatment.
+
+```{python}
+#| label: tbl-monseg
+#| tbl-cap: "**Hepatitis patients with three or more specialist visits, by membership segment.** Unit: people, sample counts. Sample records. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_monseg()
+```
+
+```{python}
+#| label: fig-monmodel
+#| fig-cap: "**Adjusted odds of three or more specialist visits among hepatitis patients.** Solid markers are intervals that exclude one. Companion: @tbl-monmodel. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_monmodel()
+```
+
+```{python}
+#| label: fig-cccurve
+#| fig-cap: "**Concentration curve of specialist monitoring over the membership segments.** The dashed line marks monitoring proportional to membership. Companion: @tbl-cccurve. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_cccurve()
+```
+
+### Death and admission after adjustment {#sec-rq7-adj}
+
+**Among patients with cirrhosis or hepatic failure, death is most common in the self-paying informal segment, and island terms are not significant after adjustment.** Of patients with cirrhosis or hepatic failure, `{python} N.dth_pbpu` of self-paying informal members died during follow-up, against `{python} N.dth_bp` of non-workers, `{python} N.dth_apbd` of regionally subsidised members, `{python} N.dth_ppu` of formal-sector workers and `{python} N.dth_apbn` of nationally subsidised members (@tbl-deathseg). After adjustment for age, sex and island, the odds of death for self-paying informal members are `{python} N.or_dth_pbpu` times the odds for nationally subsidised members, with an interval of `{python} N.or_dth_pbpu_lo` to `{python} N.or_dth_pbpu_hi` (@fig-deathmodel, @tbl-deathmodel). The island terms are not significant in the adjusted model. The paper draws no finding from the unexplained ordering of deaths by island (@tbl-deathisland). The claims cannot distinguish selection into the self-paying informal segment by people who join when already ill from the care members receive within the segment. The paper does not try to distinguish the two explanations.
+
+```{python}
+#| label: tbl-deathseg
+#| tbl-cap: "**Death among patients with cirrhosis or hepatic failure, by membership segment.** Unit: people, sample counts. Sample records. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_deathseg()
+```
+
+```{python}
+#| label: fig-deathmodel
+#| fig-cap: "**Adjusted odds of death among patients with cirrhosis or hepatic failure.** Solid markers are intervals that exclude one. Companion: @tbl-deathmodel. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_deathmodel()
+```
+
+**Admission runs in the opposite direction to monitoring.** After adjustment for age, sex and island, formal-sector workers have `{python} N.or_adm_ppu` times the odds of admission of nationally subsidised members, self-paying informal members `{python} N.or_adm_pbpu` and regionally subsidised members `{python} N.or_adm_apbd` (@fig-admmodel, @tbl-admmodel). Read with the monitoring model, the two describe one pattern: better-off members are more often managed in clinics, and members of the subsidised segments more often arrive in wards.
+
+```{python}
+#| label: fig-admmodel
+#| fig-cap: "**Adjusted odds of any inpatient admission.** Solid markers are intervals that exclude one. Companion: @tbl-admmodel. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_admmodel()
+```

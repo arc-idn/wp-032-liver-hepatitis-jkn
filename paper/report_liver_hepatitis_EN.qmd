@@ -1,0 +1,105 @@
+---
+title: "Liver Disease in Indonesia's National Health Insurance, 2015-2024"
+subtitle: "Who is served, how advanced the disease is at first contact, what care, outcomes and costs follow, and who is left out"
+author: "ARC Research Center, Non-Communicable Diseases"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Liver Disease in Indonesia's National Health Insurance, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Liver disease and viral hepatitis in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open NCD-T-04.Rproj (in the parent folder) in RStudio.
+  2. Once per session, name the Python that draws the paper (it needs the packages in py/requirements.txt):
+     Sys.setenv(QUARTO_PYTHON = "/path/to/python")
+  3. Open this file, analysis/report_liver_hepatitis_EN.qmd, and press Render (or run quarto render report_liver_hepatitis_EN.qmd
+     in the analysis folder). Output: analysis/report_liver_hepatitis_EN.html. The numbers behind every table go to
+     analysis/outputs/tables/, one workbook of them to analysis/outputs/NCD-T-04_report_tables.xlsx and the register of every number
+     in the text to analysis/outputs/_numbers.csv. The render takes about one minute and needs no database.
+  The paper starts from the 95 aggregate tables of the engine run of 5 September 2026 (data/frozen/) and from the hospital claims of
+  the liver cohort in data/raw/ (written once by R/00_extract.R, which needs database read access and is run by an authorised
+  person). Every cost figure and the comorbidity tables are rebuilt from the raw claims; the render first checks that the same code on the
+  claimed amount returns the tables of the engine, and stops when a table differs.
+
+FLOW
+  data/frozen/liver_jkn_aggregates/*.csv   the 95 aggregate tables the engine wrote (patients, claims, rates, models)
+  data/raw/livrtl_dx.csv.gz                hospital claims of the cohort (diagnosis fields, weight, case-mix group, claimed and verified amount)
+  data/raw/member_province.csv.gz          participant-record province of each patient
+  data/published_values.csv                the 66 values BPJS Kesehatan published about the sample (anchor gate)
+  py/exhibits.py                           reads the tables, rebuilds cost and comorbidity from the raw claims, draws every figure and table
+  py/cost_fkl48.py, py/comorbidity.py      cost on the verified amount with the claimed-amount parity check; comorbidity from the raw rows
+  py/equity_fix.py                         concentration indices with the weighted group mean
+  py/number_register.py                    every number quoted in the text, registered once
+  sections/*.qmd                           the chapters of the paper
+  references.bib, py/apa.csl               the sources and their style
+  outputs/                                 everything the render writes
+==============================================================================
+-->
+```
+
+```{python}
+#| label: setup
+#| include: false
+# Setup of the render: the render must run in the analysis folder (Quarto runs the chunks of a document in the folder of the document).
+# Loads the exhibits (py/exhibits.py reads data/frozen and data/raw and rebuilds the cost tables) and the register of numbers
+# (py/number_register.py). Reads data/frozen/, data/raw/ and geo/; writes outputs/tables/*.csv.
+import os, sys
+assert os.path.exists("report_liver_hepatitis_EN.qmd"), "Render this file from the analysis folder of the liver paper."
+sys.path.insert(0, "py")
+from exhibits import *
+from number_register import N, write_numbers, run_info
+```
+
+::: {.edition-line}
+**Edition 8, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Non-Communicable Diseases.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Liver disease causes about `{python} N.ext_liver_deaths_m` million deaths a year worldwide. Together, ten countries including Indonesia carry nearly two thirds of the global burden of hepatitis B and C. *Jaminan Kesehatan Nasional* (JKN), the national health insurance scheme, pays for hospital care for most of the population. Little is known from JKN claims about how many people with liver disease the scheme serves, the stage at first record, subsequent care and outcomes, care costs or members left out. The analysis used JKN claims from 2015 to 2024 to describe liver disease and viral hepatitis. Seven research questions covered the size and composition of the served population, patient profile, care pathway, stage and outcomes, geography, cost and inequality between membership segments.
+
+**Methods.** For national projections, the analysis weighted the regular sample of the BPJS Kesehatan Sample Data, about one per cent of households. A case was a member with at least one claim coded ICD-10 B15 to B19 or K70 to K77 in primary care or hospital records. The case definition identified `{python} N.n_cohort` patients among `{python} N.n_member` sampled members. The analysis described patients served, the served rate per 100,000 members and burden composition by disease group, age, sex and membership segment. The analysis also described level of care and referral links, disease stage at first record by decompensation markers, case fatality and mortality, and specialist outpatient visits as a proxy for treatment. Hospital spending was measured using the verified amount. The analysis assessed inequality across five membership segments with a representation index, a served rate per member, logistic models and a concentration index. The descriptive analysis compared the exhibits with seven hypotheses stated in the framework.
+
+**Findings.** JKN served `{python} N.srv24` patients in 2024, `{python} N.srv_fold` times the number in 2015, and the served rate rose from `{python} N.rate_moving15` to `{python} N.rate_moving24` per 100,000 members on the moving membership base. The 2024 count of patients with a viral hepatitis code was `{python} N.hep_fold` times the 2015 count, while the number of patients with cirrhosis rose by `{python} N.cirr_gain`. Of the patients, `{python} N.cov_ref_only` appear only in referral records. Of the patients with a cirrhosis or hepatic failure code, `{python} N.pct_decomp` carry a decompensation marker, and `{python} N.cfr_pct` of admissions for decompensated disease ended in death. Of the hepatitis patient-years, `{python} N.mon_0` contain no specialist outpatient visit. Spending on the verified amount totalled `{python} N.spend24_t` in 2024 and `{python} N.spend_total_t` over ten years, with `{python} N.inp_spend_share` for admissions and `{python} N.pareto_10` in the top tenth of patients. The served rate was `{python} N.seg_pbpu` per 1,000 members among self-paying informal members and `{python} N.seg_apbn` among nationally subsidised members. The weighted share of patients with a cirrhosis or hepatic failure code was `{python} N.ci_g_cirr_ppu` among formal-sector workers and `{python} N.ci_g_cirr_apbn` among nationally subsidised members (concentration index `{python} N.ci_cirr`). Specialist monitoring was mildly concentrated among the higher-ranked segments (concentration index `{python} N.ci_mon`).
+
+**Interpretation.** **JKN claims show a growing system that records liver disease late, in hospital and often at the stage of decompensation, and that reaches the subsidised segments less than the contributory segments.** The served rate is a floor under the disease. JKN claims cannot show whether treatment was taken: no medicine or laboratory result is recorded, and recorded deaths are crude. Treatment, stage and access could be tracked by linking claims to dispensing, laboratory and death records and monitoring the served rate by membership segment and province.
+
+**Keywords:** liver diseases; viral hepatitis; liver cirrhosis; national health insurance; claims data; health care costs; health inequality; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{python}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook
+# (outputs/NCD-T-04_report_tables.xlsx).
+write_numbers()
+write_workbook()
+```

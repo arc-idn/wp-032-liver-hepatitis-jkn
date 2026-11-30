@@ -1,0 +1,47 @@
+# Quarto project of the paper (report_liver_hepatitis_EN.qmd): one document, the ARC page style in the NCD palette (navy).
+# `quarto render report_liver_hepatitis_EN.qmd` in this folder, or Render in RStudio, writes report_liver_hepatitis_EN.html.
+project:
+  type: default
+  render:
+    - report_liver_hepatitis_EN.qmd
+  post-render:
+    - py/inline_css.py
+    - disclosure/round3/apply_round3.py
+    - disclosure/gate.py
+
+lang: en-GB
+jupyter: python3
+format:
+  html:
+    theme: [default, py/_arc/arc-report.scss]
+    css: py/arc_report_quarto.css
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    toc-title: "Contents"
+    grid:
+      sidebar-width: 300px
+      body-width: 880px
+      margin-width: 60px
+    number-sections: true
+    embed-resources: true
+    anchor-sections: true
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    fig-width: 8
+    fig-height: 5
+    fig-format: svg
+    html-math-method: mathml
+    lightbox: true                 # tap a chart to open it full screen (phones)
+    include-after-body: py/mobile_toc.html
+crossref:
+  title-delim: "."
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+  freeze: false
+bibliography: references.bib
+csl: py/apa.csl
+link-citations: true

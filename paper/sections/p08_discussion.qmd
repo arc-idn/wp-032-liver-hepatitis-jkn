@@ -1,0 +1,55 @@
+# Discussion {#sec-discussion}
+
+## Principal findings
+
+**JKN records liver disease late: most patients appear first in hospital, more than half of the recorded cirrhosis already carries a marker of decompensation, and `{python} N.cfr_pct` of admissions for decompensated disease end in death.** From 2015 to 2024, the number of patients served rose by a factor of `{python} N.srv_fold` and the served rate per member on the moving base rose by `{python} N.rate_moving_gain`. Viral hepatitis was recorded `{python} N.hep_fold` times as often in 2024 as in 2015, while the number of patients with cirrhosis rose by `{python} N.cirr_gain`. Spending reached `{python} N.spend24_b` in 2024. Admissions accounted for `{python} N.inp_spend_share` of spending and the top tenth of patients for `{python} N.pareto_10`. The subsidised segments are under-represented among patients and carry more advanced disease, more admissions and more deaths among patients who do reach care. The formal-sector and self-paying segments have more specialist monitoring.
+
+## Comparison with other studies
+
+**The claims pattern fits a regional picture of underdiagnosed chronic liver disease and a thin care cascade.** Chronic liver disease is severely underdiagnosed in the Asia-Pacific region, where the care cascade has gaps and effective treatments and vaccinations are underused [@mak2024]. Chronic hepatitis B causes the majority of cirrhosis deaths in the region [@sarin2020]. Globally, an estimated `{python} N.ext_hbv_tx_m` million of `{python} N.ext_hbv_elig_m` million people eligible for hepatitis B treatment were receiving treatment in 2022 [@polaris2023]. Without records of testing or treatment, the claims cannot place Indonesia on the care cascade. The claims pattern is consistent with the regional picture: viral hepatitis detection rose, cirrhosis counts changed little, most recorded cirrhosis carried a decompensation marker, and few hepatitis patient-years show a visit pattern of continuous monitoring. One study reported 28-day mortality of `{python} N.ext_aclf28_with` among European patients with acute-on-chronic liver failure and `{python} N.ext_aclf28_without` among patients without acute-on-chronic liver failure [@moreau2013]. The case fatality of `{python} N.cfr_pct` among admissions for decompensated disease is not comparable with the cited study's 28-day mortality estimates because the populations, definitions and follow-up differ.
+
+## Interpretation by hypothesis
+
+**The claims support six of the seven hypotheses and support one in part.** The exhibits provide only descriptive evidence for interpreting each hypothesis.
+
+*H1, late detection, is supported.* Most patients appear only in hospital records (`{python} N.cov_ref_only`); over half of recorded cirrhosis carries a decompensation marker (`{python} N.pct_decomp`), and from 2019 only `{python} N.link_lo` to `{python} N.link_hi` of liver patients' hospital claims carry a primary care link. The claims do not show how many patients with compensated cirrhosis were never recorded.
+
+*H2, a served burden that follows membership, is supported in part.* Membership grew by `{python} N.frame_growth` and the number of patients by a factor of `{python} N.srv_fold`, so much of the growth in burden follows the growth in membership. The rate per member on the moving base still rose by `{python} N.rate_moving_gain` between 2015 and 2024, with a fall in 2020 and 2021.
+
+*H3, faster detection of viral hepatitis than of cirrhosis, is supported.* The number of patients with a viral hepatitis code rose by a factor of `{python} N.hep_fold`, while the number with a cirrhosis code rose by `{python} N.cirr_gain`.
+
+*H4, low continuity of specialist care, is supported.* Of the hepatitis patient-years, `{python} N.mon_0` contain no specialist outpatient visit and `{python} N.mon_12p` contain twelve or more visits. The median gap between consecutive contacts is `{python} N.gap_med` days. The claims cannot show whether patients took treatment without a claim.
+
+*H5, an access gradient, is supported.* Subsidised segments are under-represented (representation index `{python} N.repr_apbn` and `{python} N.repr_apbd`). Subsidised patients carry a higher share of advanced disease at first record than formal-sector workers (`{python} N.ci_g_cirr_apbn` against `{python} N.ci_g_cirr_ppu`), while a smaller share of subsidised than of contributory patients have three or more specialist visits.
+
+*H6, cost that follows admissions and concentrates in few patients, is supported.* Admissions account for `{python} N.inp_spend_share` of spending and the top tenth of patients for `{python} N.pareto_10`.
+
+*H7, lower served rates in eastern Indonesia and a need for residence-based province, is supported for the island gradient and for the province correction.* The served rate in Maluku and Papua is `{python} N.isl_malukupapua` per 100,000 members against `{python} N.isl_jawa` in Java, and the correction of the province source changes the rate of every province.
+
+H4 relies on the visit pattern as the only available proxy for treatment because claims carry no medicine names.
+
+## Limitations
+
+**Six limitations shape the reading of every exhibit.** First, the claims describe served patients, not the disease, so every rate is a served rate and groups that face more barriers appear healthier. Second, the claims contain no medicines or laboratory results, so treatment, viral load and fibrosis stage cannot be observed. Claims cannot show screening because a negative test produces no liver claim. Third, the analysis did not check diagnosis codes against clinical records, and `{python} N.virus_unspec` of viral hepatitis patients carry a code without a named virus. Fourth, the membership record provides a crude measure of death without censoring or cause, and the discharge status misses deaths after discharge. Fifth, the one per cent household sample contains small sample counts for hepatic failure, hepatitis C and the two viruses together. Sixth, membership segments are a proxy for socio-economic position, and enrolment in the self-paying segment may follow illness. The claims cannot separate illness-related enrolment from care within the segment. Several results reflect features of the claims data alone and appear with a label. The apparent start of gatekeeping in 2018 reflects the link field becoming populated. The interval of `{python} N.prog_days` days measures time between the hepatitis code and the cirrhosis code, with clinical progression unmeasured. Obesity was recorded for `{python} N.cm_ob` of patients, a coding rate, and a growing denominator accounts for at least part of the fall in emergency entry (@tbl-artefacts, @tbl-blind, @tbl-small).
+
+```{python}
+#| label: tbl-blind
+#| tbl-cap: "**What a claims record cannot see.** The limitations of the instrument for this disease. Source: this study."
+t_blind()
+```
+
+```{python}
+#| label: tbl-artefacts
+#| tbl-cap: "**Findings that belong to the instrument and not to the disease.** Each is labelled where it appears. Source: this study."
+t_artefacts()
+```
+
+```{python}
+#| label: tbl-small
+#| tbl-cap: "**Quantities with small numbers and the analysis they forbid.** Unit: quantities, sample counts. Sample counts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_small()
+```
+
+## Implications for JKN and programme monitoring
+
+**Four steps would let JKN follow liver disease from detection to outcome.** The first step is to record the virus whenever hepatitis is coded, because the unspecified code hides which patients need which treatment. The second step is to link claims to dispensing and laboratory records to follow treatment, viral load and fibrosis stage (@sec-data-required). The third step is annual monitoring of the served rate by membership segment and participant province, because the segment gradient and province correction both affect interpretation. The fourth step is to examine the pathway from first test to first record for subsidised segments. Subsidised segments are under-represented among patients and carry a higher share of advanced disease at first record, but the claims do not show where along the pathway patients are lost. The paper does not estimate the effect of any of the steps.

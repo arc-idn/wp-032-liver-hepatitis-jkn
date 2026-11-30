@@ -1,0 +1,15 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1, size, trend and composition.** JKN served `{python} N.srv24` patients with liver disease in 2024, `{python} N.srv_fold` times the 2015 count, and the served rate per member on the moving base rose by `{python} N.rate_moving_gain`. Viral hepatitis and other chronic liver disease make up most of the burden, and `{python} N.strata_adv` of patients carry cirrhosis or hepatic failure. Viral hepatitis was recorded `{python} N.hep_fold` times as often in 2024 as in 2015, while cirrhosis counts changed little.
+
+**RQ2, profile.** Patients are mostly middle-aged men, subsidised members are under-represented and formal-sector workers and self-paying members are over-represented, and `{python} N.cm_ht` of patients with referral claims also carry hypertension.
+
+**RQ3, pathway.** Most patients appear only in referral records (`{python} N.cov_ref_only`), and admissions account for `{python} N.inp_share` of referral claims. From 2019, between `{python} N.link_lo` and `{python} N.link_hi` of liver patients' hospital claims carry a primary care link.
+
+**RQ4, stage, outcomes and continuity.** More than half of recorded cirrhosis (`{python} N.pct_decomp`) carries a decompensation marker, `{python} N.cfr_pct` of admissions for decompensated disease end in death, and `{python} N.mon_0` of hepatitis patient-years contain no specialist outpatient visit.
+
+**RQ5, geography.** The served rate runs from `{python} N.isl_jawa` per 100,000 members in Java to `{python} N.isl_malukupapua` in Maluku and Papua, the spread between provinces is wider than the spread between islands, and taking province from the participant record changes the rate of every province.
+
+**RQ6, cost.** JKN paid `{python} N.spend_total_t` over ten years. Admissions accounted for `{python} N.inp_spend_share` of the verified amount, and the top tenth of patients for `{python} N.pareto_10` of spending.
+
+**RQ7, inequality.** Subsidised members are served at a lower rate per member, and among patients the subsidised segments carry more advanced disease, more admissions and more deaths, while specialist monitoring is mildly concentrated among the higher-ranked segments (concentration index `{python} N.ci_mon`).

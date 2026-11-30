@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Liver Disease in Indonesia’s National Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/32/"
+repository-code: "https://github.com/arc-idn/wp-032-liver-hepatitis-jkn"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Non-Communicable Diseases"
+abstract: "Liver disease causes about 2 million deaths a year worldwide. Together, ten countries including Indonesia carry nearly two thirds of the global burden of hepatitis B and C. Jaminan Kesehatan Nasional (JKN), the national health insurance scheme, pays for hospital care for most of the population. Little is known from JKN claims about how many people with liver disease the scheme serves, the stage at first record, subsequent care and outcomes, care costs or members left out. The analysis used JKN claims from 2015 to 2024 to describe liver disease and viral hepatitis. Seven research questions covered the size and composition of the served population, patient profile, care pathway, stage and outcomes, geography, cost and inequality between membership segments."
+keywords:
+  - "JKN Services"
+  - "viral hepatitis"
+  - "cirrhosis"
+  - "decompensation"
+  - "liver cancer"
+  - "WHO hepatitis elimination"
+  - "JKN"
+  - "equity"
+  - "claims analysis"
+preferred-citation:
+  type: report
+  title: "Liver Disease in Indonesia’s National Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Non-Communicable Diseases"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "32"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/32/"
+  license: CC-BY-4.0

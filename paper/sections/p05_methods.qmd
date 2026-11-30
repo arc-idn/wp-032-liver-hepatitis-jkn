@@ -1,0 +1,27 @@
+# Methods {#sec-methods}
+
+## Units, weights and denominators
+
+**The unit of analysis is the person unless a table specifies another unit, and every projected figure uses the participant weight.** The paper reports counts as sample records and weighted projections, with units stated in each exhibit. Shares are weighted unless labelled as sample in an exhibit. The denominator for a served rate is the weighted general insured population of the same sample. The trend in the served rate is shown against a fixed base (the membership of 2024) and a moving base (the membership of each year). The fixed base makes years comparable but understates the early years, when the scheme was smaller. The moving base measures the rate at which members reach care but relies on a projection that grows by `{python} N.frame_growth` across the decade. The moving base is used for every trend in the served rate.
+
+## Outcomes
+
+**The paper describes six aspects of care, from first contact to death, using the measures defined in the Data section.** The analysis reports on patients served and new patients (RQ1), describes patients by age, sex, segment, island and other conditions (RQ2), examines level of care, referral link, referring facility, distance and emergency entry (RQ3), reports decompensation, case fatality, mortality, progression from hepatitis to cirrhosis, specialist monitoring and the gap between contacts (RQ4), and covers province of residence (RQ5) and cost (RQ6). The province of residence comes from the most recent edition's participant record, as explained in the Data section. Deaths come from the membership record when a year of death is present and from the discharge status for in-hospital case fatality. The two sources remain separate throughout analysis and reporting. The analysis shows missing, refused, invalid and structurally inapplicable values in separate rows and imputes no values.
+
+## Cost on the verified amount
+
+**Every cost figure uses the verified amount of the claim.** Each hospital claim records the hospital's claimed amount and the amount after verification by the insurer. The paper sums the verified amount, projects the total with the participant weight and excludes claims with missing or non-positive amounts. Of the `{python} N.n_rule_claims` referral claims meeting the case definition, `{python} N.n_claims_claimed` carry a positive claimed amount and `{python} N.n_claims_verified` a positive verified amount. The paper calculates the cost tables from the raw claim rows. Before using the verified amount, the analysis must reproduce the first claims summary tables within the last printed digit by applying the same calculation to the claimed amount. @tbl-costparity lists every table, total and concentration index compared, with agreement in every case. @tbl-costclaimed shows the claimed amount alongside the verified amount for each year.
+
+## Measures of inequality
+
+**Four measures describe inequality between membership segments.** The representation index divides a group's share among patients by the group's share among all members. The served rate per member compares segments on the same denominator. The concentration index summarises a gradient across five ranked membership segments, from nationally subsidised (lowest rank), through regionally subsidised, non-workers and self-paying informal members, to formal-sector workers (highest rank). A positive value indicates concentration of the quantity among the higher-ranked segments [@wagstaff1991; @odonnell2008]. The concentration index equals twice the covariance between the quantity and the fractional rank, divided by the mean of the quantity. The calculation uses the five segments and the weighted segment mean of the quantity among patients. The fourth measure is a logistic model with segment, age, sex and island as covariates, fitted to sample records without weights. The model estimates a conditional association within a defined clinical group and gives no population mean. The segment ranking reflects membership type and contains no income measure. The segments serve as a proxy for socio-economic position. The paper uses the term inverse care law when the need for care and access to care are distributed in opposite directions [@hart1971].
+
+## Inference and assumptions
+
+**The analysis is descriptive, with the assumptions for interpreting the results listed together.** For the five headline binary indicators, the analysis shows intervals linearised over households alongside the weight-only approximation (@fig-deff). Logistic models report model-based 95% intervals. The analysis suppresses provinces with fewer than 30 sample patients from the province tables and provinces with fewer than 20 from the table of cirrhosis by province. Every other cell shows the sample count to help readers assess precision. The paper assesses each hypothesis against the pattern in the exhibits without a formal test. @tbl-assumptions lists each assumption and the interpretation each assumption supports.
+
+```{python}
+#| label: tbl-assumptions
+#| tbl-cap: "**Assumptions of the analysis and the reading each allows.** Each assumption is repeated where it matters in the results. Source: this study."
+t_assumptions()
+```

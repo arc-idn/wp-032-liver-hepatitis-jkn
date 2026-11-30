@@ -1,0 +1,9 @@
+Assumption,Reading it allows
+A claim is a served patient,Every count is a count of coded claims; a served rate is a floor under the disease and describes access as well as occurrence.
+The weight projects the sample to all members,Projected numbers hold when the sample is a random household draw; no post-stratification is applied.
+Household is the clustering unit,Intervals are linearised over households; a variance ratio shows how far weight-only intervals mislead.
+Province comes from the participant record,Provinces are comparable across years; the claim province is a province of treatment.
+Visits stand in for treatment,Specialist outpatient visits are a proxy for monitored treatment; the claims cannot show medicines.
+Segment is a proxy for socio-economic position,Differences between segments are differences between types of membership; income is not observed.
+Associations are not causes,Models report adjusted associations within a defined group; no effect of segment or island on outcome is estimated.
+Cost is the verified amount,Spending excludes claims without a positive amount and is not adjusted for inflation.

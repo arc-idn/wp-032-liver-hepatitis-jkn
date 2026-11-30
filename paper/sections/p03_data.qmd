@@ -1,0 +1,79 @@
+# Data {#sec-data}
+
+## Source and sampling design
+
+**The paper uses the regular sample of the BPJS Kesehatan Sample Data, a household sample of JKN members for 2015 to 2024.** The sample consists of households drawn from the national membership register by stratified sampling. The release contains a participant file, a capitated primary care file, a referral file, a non-capitated primary care file and a file of secondary diagnoses, all linked by participant number [@fatimah2025]. The participant file combines seven editions and contains a total of `{python} N.n_member` participants. Each participant record carries the label of the file edition where the participant appears. The weight PSTV15 projects the sample to the national membership, totalling `{python} N.members_2024` members in 2024. The household is the sampling unit, and the released household identifier allows intervals to account for household clustering. The release includes no primary sampling unit or stratum identifiers, so the analysis treats the sample as a one-stage cluster sample of households, uses the released weight and applies no post-stratification.
+
+## Cohort and case definition
+
+**The cohort holds `{python} N.n_cohort` sample members with at least one liver disease contact, and most cohort members appear in hospital records.** A case is a member with at least one claim carrying an ICD-10 code beginning B15 to B19 (viral hepatitis) or K70 to K77 (alcoholic liver disease, fibrosis and cirrhosis, hepatic failure and other chronic liver disease) in any of the four diagnosis fields or in the secondary diagnosis string. Of the `{python} N.n_cohort` members, `{python} N.n_rtl` are identified at referral level and `{python} N.n_fktp` in primary care, and `{python} N.n_cirr` carry a cirrhosis or hepatic failure code (@fig-flow, @tbl-carelevel). The most severe code recorded places each patient in one of four mutually exclusive groups (viral hepatitis, cirrhosis and fibrosis, hepatic failure, and other chronic liver disease). The case definition excludes liver cancer (C22) because the separate cancer analysis covers liver cancer. The paper cross-references liver cancer only as the endpoint of the pathway from hepatitis through cirrhosis to carcinoma. Hepatitis carrier status (Z22.5) and a personal history of hepatitis (Z86.1) are excluded from the active denominator and reported separately. Records list carrier status for `{python} N.z225` sample members and a history of hepatitis for `{python} N.z861` (@tbl-excluded).
+
+```{python}
+#| label: fig-flow
+#| fig-cap: "**Participant flow from the member file to the analytic cohort.** Bars show people in the sample at each step. Companion: @tbl-flow. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_flow()
+```
+
+```{python}
+#| label: tbl-carelevel
+#| tbl-cap: "**Patients by level of care reached.** Unit: people, weighted national projection. Patients seen in primary care only, in a referral hospital only, or in both. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_carelevel()
+```
+
+```{python}
+#| label: tbl-excluded
+#| tbl-cap: "**Patients with carrier or history codes held outside the case definition.** Unit: people, sample counts. Both codes are reported in their own right. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_excluded()
+```
+
+**The case definition uses every diagnosis field because narrower definitions would miss most patients.** The narrowest definition (the entry diagnosis field alone) identifies `{python} N.band_entry` patients at referral level, while the broadest (any diagnosis field or the secondary diagnosis string) identifies `{python} N.band_all`. The broadest definition identifies `{python} N.band_ratio` times as many patients as the narrowest (@fig-band). Liver disease is often the secondary diagnosis of an admission coded to another condition. A reading restricted to the primary field would therefore miss two thirds of the patients and systematically miss the sickest patients, whose admissions are coded to a complication. The entry and primary diagnosis fields are empty in 2015 and 2016 and complete from 2018, while the admission field and the secondary diagnosis string are filled in every year (@fig-coverage). A definition using only the entry field would therefore identify no liver disease cases in the first two years and show a spurious jump in 2017.
+
+```{python}
+#| label: fig-band
+#| fig-cap: "**Patients identified under six readings of the case definition.** Bars show referral-level patients under each reading; the adopted reading reads every diagnosis field. Companion: @tbl-band. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_band()
+```
+
+```{python}
+#| label: fig-coverage
+#| fig-cap: "**Share of referral claims with each diagnosis field filled, by year.** Lines show the five diagnosis fields. Companion: @tbl-coverage. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_coverage()
+```
+
+## Definitions and measures
+
+**The analysis uses eight measures, each with a single definition.** A patient served in a year is a member with at least one liver claim coded that year, and the count is projected with the participant weight. The served rate is the number of patients served per 100,000 members, using either a fixed base (the membership of 2024) or a moving base (the membership of the year). A new patient is a member whose first recorded liver contact falls in the year. Decompensation is the presence of ascites (R18), oesophageal varices (I85), gastrointestinal haemorrhage (K92), hepatic failure (K72) or hepatorenal syndrome (K76.7). Specialist monitoring counts outpatient visits to a hospital as the closest observable proxy for treatment because the claims omit medicine names. In-hospital case fatality is the share of admissions with a discharge status coded as death, and mortality during follow-up is the share of patients with a year of death in the membership record. Spending is the verified amount of the claim, projected with the participant weight. @tbl-vars shows how the analysis derives each variable.
+
+```{python}
+#| label: tbl-vars
+#| tbl-cap: "**Case definition and variable derivation.** The derivation of each variable used in the paper. Source: this study."
+t_vars()
+```
+
+## What the data checks found
+
+**Five checks establish what the sample can and cannot support.** First, before calculating estimates for the study, the analysis reproduced `{python} N.anchor_n` values BPJS Kesehatan published about the sample, using `{python} N.anchor_spec` values to fix the specification and holding out `{python} N.anchor_held`. All `{python} N.anchor_n` values agree, with a maximum gap of `{python} N.anchor_maxgap` percentage points (@fig-anchor). The published participant frame contains `{python} N.anchor_frame` people, and the portion of the participant file labelled 2019-2020 contains exactly the same number, linking the analysis and publication frames. The check validates the participant frame, the weight and the coding of segment, facility and diagnosis, but leaves the disease group unvalidated. The published tables report weighted shares and not record counts: the weights project to a membership of `{python} N.weight_sum_m` million, while the published column sums to the sample size, making the column a weighted share rescaled to the sample.
+
+```{python}
+#| label: fig-anchor
+#| fig-cap: "**Published values of the sample and their recalculation.** One row per published value, ordered by size; the two markers coincide at this scale for every row. Companion: @tbl-anchor. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_anchor()
+```
+
+Second, the design effect differs by outcome. The ratio of clustered to weight-only variance is below one for hepatic failure (`{python} N.deff_hepfail`) and cirrhosis (`{python} N.deff_cirr`), and above one (`{python} N.deff_lo_hi`) for admission, primary care contact and viral hepatitis (@fig-deff). Severe outcomes are dispersed across households, so treating the sample as independent overstates the uncertainty of severe outcomes, and viral hepatitis clusters within households, so the same treatment understates the uncertainty of viral hepatitis. The intervals in the paper are design-based.
+
+```{python}
+#| label: fig-deff
+#| fig-cap: "**Ratio of clustered to weight-only variance by outcome.** The dashed line marks a ratio of one. Companion: @tbl-deff. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_deff()
+```
+
+Third, the participant record and the claims disagree on province for part of the sample. The codes for Papua (94) and Papua Barat (91) are transposed in the participant file of the 2017-2018 edition and in claims for visits in 2017 and 2018. Among participants from the two provinces, code 91 accounts for `{python} N.papua_clean_lo` to `{python} N.papua_clean_hi` in periods with correct codes, but the share reverses to `{python} N.papua_flip` in the 2017-2018 edition (@fig-papua). The analysis therefore takes each patient's province from the participant record in the most recent edition, where the codes are correct. The participant province and the claim province agree for `{python} N.prov_agree` of patients (@sec-rq5-fix).
+
+```{python}
+#| label: fig-papua
+#| fig-cap: "**Share of Papua and Papua Barat participants carrying code 91.** Dark bars mark the editions in which the codes are transposed. Companion: @tbl-papua-member, @tbl-papua-claims. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_papua()
+```
+
+Fourth, the paper suppresses `{python} N.supp_prov` from every province table because the province has `{python} N.supp_n` sample patients. Half of the districts have fewer than 100 sample patients, so the paper computes district rates without interpreting the rates. Fifth, three groups have few sample patients, with `{python} N.n_hepfail` for hepatic failure, `{python} N.n_hcv` for hepatitis C and `{python} N.n_both` for the two viruses together. The sample counts support a national ten-year statement and a five-way segment split, but cannot support a province-by-year table for any group. The paper presents no such table.

@@ -1,0 +1,25 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+## The pathway of liver disease and what claims see of it
+
+**Liver disease has a long silent phase and a short, serious end, and claims see the end better than the beginning.** Chronic viral hepatitis and cirrhosis can remain silent for years, and the compensated and decompensated phases of cirrhosis have different prognoses [@damico2006]. A study of `{python} N.ext_aclf_n` patients admitted to hospital in Europe with acute decompensation of cirrhosis reported 28-day mortality of `{python} N.ext_aclf28_without` among patients without acute-on-chronic liver failure and `{python} N.ext_aclf28_with` among patients with acute-on-chronic liver failure [@moreau2013]. @fig-framework shows the disease pathway and marks points where claims record liver disease.
+
+```{python}
+#| label: fig-framework
+#| fig-cap: "**The pathway of liver disease and what a claim record sees of it.** The top row shows the disease and the bottom row the points at which a JKN claim records it; the figure is conceptual and is not an estimated model. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+f_framework()
+```
+
+A claim appears when a service is delivered and paid for. Claims describe three things well: the stage at which the health system first records the disease, hospital service use and the cost of that use. Claims provide limited information on three questions (how many people have liver disease, whether patients take treatment and whether liver disease progresses under care). For each research question, the framework contrasts expected claims patterns if care reaches patients early and evenly with the patterns expected if care reaches patients late and unevenly.
+
+## Hypotheses
+
+**Seven hypotheses describe the patterns expected in claims under late and uneven care.** The hypotheses were written after earlier results from the same data had been seen. The paper makes no claim of advance registration. The paper assesses each hypothesis descriptively against the pattern in the exhibits, without a formal test. @tbl-hypotheses pairs each hypothesis with the supporting claims pattern and the data needed for a direct test.
+
+```{python}
+#| label: tbl-hypotheses
+#| tbl-cap: "**Hypotheses, the claims pattern that supports each and the data needed to test each directly.** The hypotheses were written after earlier results from the same data had been seen. Source: this study."
+t_hypotheses()
+```
+
+The first three hypotheses concern disease stage and the size and composition of the burden (RQ1, RQ3 and RQ4). The fourth concerns continuity of specialist care as a proxy for treatment. The fifth and seventh concern which patients the scheme reaches. The sixth concerns the cost of care.

@@ -1,0 +1,372 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables and other tables {#sec-appendix-companions .unnumbered}
+
+The tables reproduce the numbers shown in the results figures and give additional values supporting the analysis and discussion.
+
+
+### Tables of the data checks {.unnumbered}
+
+```{python}
+#| label: tbl-flow
+#| tbl-cap: "**Participant flow from the member file to the analytic cohort.** Unit: people, sample counts. Counts are sample records, not projections, because a participant flow describes the file. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_flow()
+```
+
+```{python}
+#| label: tbl-band
+#| tbl-cap: "**Patients identified under six readings of the case definition.** Unit: people, sample counts. The readings are applied to the referral record only, so the counts describe the referral-level cohort and not the analytic cohort. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_band()
+```
+
+```{python}
+#| label: tbl-coverage
+#| tbl-cap: "**Share of referral claims with each diagnosis field filled, by year.** Unit: claims, sample counts. Per cent of referral claims in which the field is populated. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_coverage()
+```
+
+```{python}
+#| label: tbl-anchor
+#| tbl-cap: "**Published values of the sample and their recalculation.** Unit: published values, weighted national projection. Each row compares one value printed in the publisher's data book of the sample with the value reproduced from the files. Source: BPJS Kesehatan, Buku Data Sampel BPJS Kesehatan Tahun 2015-2020, edition of 2021, tables 4, 5, 6, 10, 11 and 12; ARC Research Center analysis."
+t_anchor()
+```
+
+```{python}
+#| label: tbl-deff
+#| tbl-cap: "**Interval estimates under the household design.** Unit: people, weighted national projection. Bounds are 95% intervals linearised over households. A variance ratio below one means the weight-only interval is too wide, above one too narrow. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_deff()
+```
+
+```{python}
+#| label: tbl-papua-member
+#| tbl-cap: "**Share of Papua and Papua Barat participants carrying code 91, by participant file edition.** Unit: people, sample counts and weighted projections as labelled. Code 91 is Papua Barat and code 94 is Papua; the 2017-2018 edition reverses their sizes. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_papua_member()
+```
+
+```{python}
+#| label: tbl-papua-claims
+#| tbl-cap: "**Share of Papua and Papua Barat claims carrying code 91, by visit year.** Unit: claims, sample counts. Code 91 is Papua Barat and code 94 is Papua. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_papua_claims()
+```
+
+
+### Tables for RQ2 {.unnumbered}
+
+```{python}
+#| label: tbl-repr
+#| tbl-cap: "**Representation index of patient groups against the insured population.** Unit: people, weighted national projection. An index above one means the group appears in liver care more often than its share of membership. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_repr()
+```
+
+
+### Tables for RQ1 {.unnumbered}
+
+```{python}
+#| label: tbl-prev
+#| tbl-cap: "**Patients served per year on two membership bases.** Unit: people, weighted national projection. The frame base is the sum of participant weights in the participant file edition that covers the year. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_prev()
+```
+
+```{python}
+#| label: tbl-inc
+#| tbl-cap: "**Patients with a first liver contact, by year.** Unit: people, weighted national projection. The first recorded liver contact within the ten-year window; 2015 is excluded because every patient in the first year is a first contact by construction. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_inc()
+```
+
+```{python}
+#| label: tbl-hepcirr
+#| tbl-cap: "**Patients with viral hepatitis and with cirrhosis, by year.** Unit: people, sample counts and weighted projections as labelled. Sample records and weighted projections. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_hepcirr()
+```
+
+```{python}
+#| label: tbl-strata
+#| tbl-cap: "**Patients by liver disease group.** Unit: people, weighted national projection. A patient is assigned to the most severe group recorded, so the groups are mutually exclusive. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_strata()
+```
+
+```{python}
+#| label: tbl-viral
+#| tbl-cap: "**Viral hepatitis patients by recorded virus.** Unit: people, weighted national projection. The virus is read from the four-character code where present. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_viral()
+```
+
+```{python}
+#| label: tbl-agesex
+#| tbl-cap: "**Patients by age band and sex.** Unit: people, weighted national projection. Weighted national projection. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_agesex()
+```
+
+```{python}
+#| label: tbl-agerate
+#| tbl-cap: "**Patients served per 100,000 insured people, by broad age band.** Unit: people, weighted national projection. The denominator is the general insured population of the sample, distributed across bands by its own weighted age structure. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_agerate()
+```
+
+```{python}
+#| label: tbl-ageprofile
+#| tbl-cap: "**Severity and spending per patient, by age band.** Unit: people, weighted national projection. Ten-year totals within each band; spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_ageprofile()
+```
+
+
+### Tables for RQ3 {.unnumbered}
+
+```{python}
+#| label: tbl-fktpdx
+#| tbl-cap: "**Primary-care liver contacts by disease group.** Unit: primary care contacts, weighted national projection. Projected contacts and sample records. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_fktpdx()
+```
+
+```{python}
+#| label: tbl-fktpyear
+#| tbl-cap: "**Primary-care liver contacts, by year.** Unit: primary care contacts, weighted national projection. Projected contacts and sample records. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_fktpyear()
+```
+
+```{python}
+#| label: tbl-visits
+#| tbl-cap: "**Patients by number of liver contacts over ten years.** Unit: people, weighted national projection. Weighted national projection. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_visits()
+```
+
+```{python}
+#| label: tbl-util
+#| tbl-cap: "**Projected contacts by level of care and year.** Unit: contacts, weighted national projection. Primary care, referral outpatient and referral inpatient contacts. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_util()
+```
+
+```{python}
+#| label: tbl-losclass
+#| tbl-cap: "**Length of stay by hospital class.** Unit: admissions, sample counts. Admissions in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_losclass()
+```
+
+```{python}
+#| label: tbl-refrate
+#| tbl-cap: "**Share of hospital claims of cohort patients linked to a primary care visit, by year.** Unit: referral claims, sample counts. All hospital claims of the patients in the cohort, whatever the diagnosis; the first three years reflect an unpopulated link field, not the absence of referral. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_refrate()
+```
+
+```{python}
+#| label: tbl-referrer
+#| tbl-cap: "**Hospital claims of cohort patients by type of referring facility.** Unit: referral claims, sample counts. All hospital claims of the patients in the cohort, whatever the diagnosis; sample records and shares. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_referrer()
+```
+
+```{python}
+#| label: tbl-emerg
+#| tbl-cap: "**Emergency entry among referral claims, by year.** Unit: referral claims, sample counts and weighted projections as labelled. Claims entering through the emergency department. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_emerg()
+```
+
+```{python}
+#| label: tbl-mfprov
+#| tbl-cap: "**Members registered in their own district, by province.** Unit: people, sample counts. Ordered from the province where members are least often registered in their own district. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_mfprov()
+```
+
+
+### Tables for RQ5 {.unnumbered}
+
+```{python}
+#| label: tbl-island
+#| tbl-cap: "**Served rate by island group.** Unit: people, weighted national projection. Patients served per 100,000 members; island is taken from the participant record. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_island()
+```
+
+```{python}
+#| label: tbl-cirrprov
+#| tbl-cap: "**Patients with cirrhosis or hepatic failure per 100,000 members, by province.** Unit: people, weighted national projection. Provinces with fewer than 20 sample cirrhosis patients are suppressed; province is taken from the claim record in this table. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_cirrprov()
+```
+
+
+### Tables for RQ4 {.unnumbered}
+
+```{python}
+#| label: tbl-decompmark
+#| tbl-cap: "**Decompensation markers among patients with cirrhosis or hepatic failure.** Unit: people, sample counts. A patient may carry more than one marker, so the counts do not sum to the decompensated total. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_decompmark()
+```
+
+```{python}
+#| label: tbl-decompyear
+#| tbl-cap: "**Admissions with a decompensation marker and the patients behind them, by year.** Unit: admissions, sample counts. Sample records. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_decompyear()
+```
+
+```{python}
+#| label: tbl-mortgrp
+#| tbl-cap: "**Death during follow-up by disease group.** Unit: people, sample counts and weighted projections as labelled. Death is taken from the membership record, which captures deaths outside hospital as well. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_mortgrp()
+```
+
+```{python}
+#| label: tbl-mortyear
+#| tbl-cap: "**Deaths by year from two sources.** Unit: deaths, sample counts and weighted projections as labelled. Discharge status of admissions and the death year in the membership record. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_mortyear()
+```
+
+```{python}
+#| label: tbl-monitorband
+#| tbl-cap: "**Hepatitis patient-years by number of specialist outpatient visits.** Unit: patient-years, sample counts. Patient-years in the sample. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_monitorband()
+```
+
+
+### Tables for RQ2 {.unnumbered}
+
+```{python}
+#| label: tbl-comorb
+#| tbl-cap: "**Other conditions recorded among patients with referral claims.** Unit: people, sample counts. The denominator is the referral-level cohort, in which comorbidity can be observed; a condition counts when its code is present in the entry diagnosis field or the secondary diagnosis string. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_comorb()
+```
+
+```{python}
+#| label: tbl-comorbcount
+#| tbl-cap: "**Patients by number of tracked conditions.** Unit: people, sample counts. Zero, one, two, or three or more of the five conditions counted. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_comorbcount()
+```
+
+
+### Tables for RQ6 {.unnumbered}
+
+```{python}
+#| label: tbl-costyear
+#| tbl-cap: "**Projected spending by year.** Unit: claims, sample counts and weighted projections as labelled. Spending is the verified amount, projected with the participant weight; no figure is adjusted for inflation. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_costyear()
+```
+
+```{python}
+#| label: tbl-costclaimed
+#| tbl-cap: "**Claimed and verified spending by year.** Unit: claims, weighted national projection. The claimed amount is the amount billed; the verified amount is the amount after verification. Every other cost figure of the paper uses the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_costclaimed()
+```
+
+```{python}
+#| label: tbl-decomp2
+#| tbl-cap: "**Indices of spending, patients, contacts per patient and cost per contact.** Unit: people, weighted national projection. Values are indices with 2015 equal to 100; spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_decomp2()
+```
+
+```{python}
+#| label: tbl-costsetting
+#| tbl-cap: "**Spending by setting and disease group.** Unit: claims, sample counts and weighted projections as labelled. Spending is the verified amount, projected with the participant weight. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_costsetting()
+```
+
+```{python}
+#| label: tbl-costgrp
+#| tbl-cap: "**Spending by disease group.** Unit: people, weighted national projection. Spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_costgrp()
+```
+
+```{python}
+#| label: tbl-pareto
+#| tbl-cap: "**Share of spending by the top share of patients.** Unit: people, weighted national projection. Spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_pareto()
+```
+
+```{python}
+#| label: tbl-cirradm
+#| tbl-cap: "**Mean cost of an admission for cirrhosis or hepatic failure, by year.** Unit: admissions, sample counts. Cost is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_cirradm()
+```
+
+
+### Tables for RQ7 {.unnumbered}
+
+```{python}
+#| label: tbl-monmodel
+#| tbl-cap: "**Adjusted odds of three or more specialist visits among hepatitis patients.** Unit: people, sample counts. Logistic regression among hepatitis patients; bounds are 95% intervals. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_monmodel()
+```
+
+```{python}
+#| label: tbl-cccurve
+#| tbl-cap: "**Cumulative shares of members and of monitored patients, by segment.** Unit: people, weighted national projection. Segments are ordered from nationally subsidised to formal-sector worker. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_cccurve()
+```
+
+```{python}
+#| label: tbl-deathmodel
+#| tbl-cap: "**Adjusted odds of death among patients with cirrhosis or hepatic failure.** Unit: people, sample counts. Logistic regression among patients with cirrhosis or hepatic failure; bounds are 95% intervals. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_deathmodel()
+```
+
+```{python}
+#| label: tbl-deathisland
+#| tbl-cap: "**Death among patients with cirrhosis or hepatic failure, by island.** Unit: people, sample counts. Island is taken from the participant record. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_deathisland()
+```
+
+```{python}
+#| label: tbl-admmodel
+#| tbl-cap: "**Adjusted odds of any inpatient admission.** Unit: people, sample counts. Logistic regression across the whole cohort; bounds are 95% intervals. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis."
+t_admmodel()
+```
+
+
+### Tables of the limitations {.unnumbered}
+
+```{python}
+#| label: tbl-provfix
+#| tbl-cap: "**The province code defect and how the analysis handled it.** The check, the finding and the treatment. Source: this study."
+t_provfix()
+```
+
+
+### Tables of the methods {.unnumbered}
+
+```{python}
+#| label: tbl-anchorsummary
+#| tbl-cap: "**Recalculation of the published statistics, by block.** Unit: published values, weighted national projection. The tolerance was fixed before the comparison at 0.05 percentage points for a share and 0.5% for a total. Source: this study."
+t_anchorsummary()
+```
+
+```{python}
+#| label: tbl-software
+#| tbl-cap: "**Software and inputs of the analysis.** The inputs and the programs that produce the tables. Source: this study."
+t_software()
+```
+
+```{python}
+#| label: tbl-costparity
+#| tbl-cap: "**The cost tables rebuilt on the claimed amount against the first summary tables of the claims.** Each rebuilt table is compared with the first summary table within the last printed digit. Source: this study."
+t_costparity()
+```
+
+
+## A.2 Corrections of the earlier text and figures {#sec-corrections .unnumbered}
+
+The numbers of the paper are the numbers of the earlier edition, except where a computation fault was found, where a label did not match the table beneath it or where a figure could not be traced to a table. Each change is listed with the printed value and the value now shown (@tbl-corrections).
+
+```{python}
+#| label: tbl-corrections
+#| tbl-cap: "**Corrections of the earlier text and figures, from the printed value to the value now shown.** The printed value is the value of the edition of 8 November 2026; the new value is computed from the same tables or from the raw claims. Source: this study."
+t_corrections()
+```
+
+
+## A.3 Where the exhibits of the earlier edition are now {#sec-appendix-map .unnumbered}
+
+Every table and figure of the earlier edition is kept (@tbl-exhibitmap).
+
+```{python}
+#| label: tbl-exhibitmap
+#| tbl-cap: "**Where each exhibit of the earlier edition is now.** The earlier label is the table or figure number of the edition of 8 November 2026. Source: this study."
+t_exhibitmap()
+```
+
+
+{{< include sections/s_codemap.qmd >}}
+
+
+## A.5 Revision history {#sec-appendix-revision .unnumbered}
+
+```{python}
+#| label: tbl-revisions
+#| tbl-cap: "**Revision history.** Formal history of the editions of this paper. Source: this study."
+t_revisions()
+```

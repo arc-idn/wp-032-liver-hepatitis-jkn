@@ -1,0 +1,12 @@
+# Python packages the report needs (versions rendered against, 7 Nov 2026). Quarto 1.6 with the Jupyter engine.
+# Point Quarto at the interpreter: Sys.setenv(QUARTO_PYTHON = "/path/to/python") in RStudio, or the QUARTO_PYTHON variable.
+pandas==3.0.5
+numpy==2.5.1
+matplotlib==3.11.1
+ipython==9.16.1
+ipykernel==7.3.0
+jupyter_client==8.9.1
+nbformat==5.11.0
+nbclient==0.11.0
+openpyxl==3.1.5
+PyYAML==6.0.3

@@ -1,0 +1,82 @@
+{
+"paper": 32,
+"figures": 49,
+"figure_edits": {
+"27": [
+[
+"ath=\"url(#p9acdc8c259)\" style=\"fill: #7fa8c9\"/>\n",
+"   </g>\n   <g id=\"patch_5\">\n    <path d=\"M 87.29",
+"",
+512
+],
+[
+".8\"/>\n      </g>\n     </g>\n     <g id=\"text_9\">\n",
+"</g>\n    </g>\n    <g id=\"ytick_3\">\n     <g id=\"l",
+"           ",
+512
+]
+]
+},
+"text_edits": [
+[
+"60.6% of referral claims and private facilities ",
+" (<a href=\"#tbl-ownership\" class=\"quarto-xref\">T",
+"for almost all of the rest",
+128
+],
+[
+"30 sample patients are suppressed; spending is the verified amount. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-provrate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display cell-output-markdo",
+" Counts under 10 are shown as &lt;10 and values derived from them as n&lt;10; a further cell is withheld where it would reveal one.",
+128
+],
+[
+"ght;\">58.38</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">4.33</td>\n<",
+"n&lt;10",
+128
+],
+[
+"ght;\">35.64</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">2.86</td>\n<",
+"withheld",
+128
+],
+[
+"ght;\">68.63</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">4.79</td>\n<",
+"n&lt;10",
+128
+],
+[
+"ght;\">51.07</td>\n<td style=\"text-align: right;\">",
+"</td>\n<td style=\"text-align: right;\">6.92</td>\n<",
+"withheld",
+128
+],
+[
+"\" id=\"tbl-cbg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\nTable 32. <strong>Largest case-mix groups by spending.</strong> Unit: claims, sample counts and weighted projections as labelled. Spending is the verified amount; entries that are bare numbers are numeric case-mix codes carried from the years before the field became descriptive, and are retained. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis.\n Counts under 10 are shown as <10, values computed from them as n<10, and further cells that would reveal a hidden count by subtraction as withheld.",
+"</figcaption>\n<div aria-describedby=\"tbl-cbg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display cell-output-markdown\">\n<table class=\"do-not-create-environment cell caption-top table table-sm table-striped small\">\n<colgroup>\n<col style=\"width: 25%\">\n<col style=\"width: 25%\">\n<col style=\"width: 25%\">\n<col style=\"width: 25%\">\n</colgroup>\n<thead>\n<tr class=\"header\">\n<th style=\"text-align: left;\">Case-mix group</th>\n<th style=\"text-align: right;\">Claims, sample</th>\n<th style=\"text-align: right;\">Projected spending, billion rupiah</th>\n<th style=\"text-align: r",
+" One group with fewer than 10 claims is not shown, so the order of the listed groups does not bound its spending.\n",
+128
+],
+[
+"td>\n<td style=\"text-align: right;\">597,602</td>\n",
+"</tr>\n<tr class=\"odd\">\n<td style=\"text-align: le",
+"",
+512
+],
+[
+"nce where members are least often registered in their own district. Source: BPJS Kesehatan Sample Data, regular sample, 2015-2024; ARC Research Center analysis.",
+"\n</figcaption>\n<div aria-describedby=\"tbl-mfprov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca\">\n<div class=\"cell-output cell-output-display cell-output-markdown",
+" Papua Pegunungan, with fewer than 10 patients, is not shown.",
+128
+],
+[
+" own district, per cent</th>\n</tr>\n</thead>\n<tbody>\n<tr class=\"odd\">\n<td style=\"text-align: left;\">Tidak diketahui</td>\n<td style=\"text-align: right;\">643</td>\n",
+"<td style=\"text-align: right;\">0.0</td>\n</tr>\n<tr class=\"odd\">\n<td style=\"text-align: left;\">DKI Jakarta</td>\n<td style=\"text-align: right;\">7,477</td>\n<td styl",
+"",
+512
+]
+]
+}

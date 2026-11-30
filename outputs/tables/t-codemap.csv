@@ -1,0 +1,16 @@
+File,What it does,Reads,Writes
+"report_liver_hepatitis_EN.qmd, sections/*.qmd","The paper: runs the steps below, draws the exhibits and writes the text",The files below,report_liver_hepatitis_EN.html
+py/exhibits.py,"Reads the aggregate tables, rebuilds cost and comorbidity from the raw claims, draws every figure and table, writes the numbers behind each table","data/frozen/, data/raw/, geo/","outputs/tables/*.csv, outputs/NCD-T-04_report_tables.xlsx"
+py/cost_fkl48.py,"Cost tables on the verified amount, with the run on the claimed amount that must return the engine tables","data/raw/livrtl_dx.csv.gz, data/frozen/",Nothing
+py/comorbidity.py,Comorbidity tables from the diagnosis rows (an empty diagnosis field is not a diagnosis),data/raw/livrtl_dx.csv.gz,Nothing
+py/equity_fix.py,"Concentration indices with the weighted group mean, and the check that the printed formula returns the printed values","The patient frame, the raw claims",Nothing
+py/number_register.py,"Registers every number quoted in the text, with the external figures and their sources; prints the run information",The tables of exhibits.py,outputs/_numbers.csv
+"py/arc_mpl.py, py/arc_report_quarto.css, py/_arc/arc-report.scss, py/mobile_toc.html, py/apa.csl","Chart style, page style, contents panel on phones and reference style",Nothing,Nothing
+"_quarto.yml, py/inline_css.py","Options of the page, and the step that inlines the theme stylesheets after rendering",Nothing,The inlined html
+references.bib,The sources cited in the paper,Nothing,Nothing
+R/00_extract.R,"Database step, run once by an authorised person: reads the referral claims of the cohort patients (SELECT only)",PostgreSQL database (password from PGPASSWORD or ~/.pgpass),"data/raw/livrtl_dx.csv.gz, data/raw/member_province.csv.gz, data/raw/extract_log.csv"
+R/00b_freeze_patient_frame.R,Freezes the patient table of the engine bundle,The engine bundle,data/frozen/liver_jkn_aggregates/pt_frame.csv.gz
+"R/sql_engine/01_engine_liver_hepatitis.R, 02_analysis_extras.R, 03_anchor_check.R","The database engine that wrote the aggregate tables, the extra tables and models, and the reproduction of the published values (kept for the record, not run by the render)",PostgreSQL (when run),The aggregate tables (when run)
+data/frozen/liver_jkn_aggregates/,The 95 aggregate tables of the engine run of 5 September 2026 and the frozen patient table,Nothing,Nothing
+"data/published_values.csv, data/exhibit_map.csv",The 66 values published by BPJS Kesehatan about the sample; where each exhibit of the earlier edition is now,Nothing,Nothing
+geo/,Province boundaries for the maps,Nothing,Nothing

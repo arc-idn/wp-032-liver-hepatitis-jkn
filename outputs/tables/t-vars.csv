@@ -1,0 +1,20 @@
+Concept,Field,Note
+Participant identity,PSTV01,"Text in the referral file and numeric elsewhere, cast on both sides of every join"
+Household,PSTV02,Cluster identifier for design-based variance
+Weight,PSTV15,Projects to national membership
+Sex,PSTV05,"1 male, 2 female"
+Date of birth,PSTV03,Age is derived from it
+Membership segment,PSTV08,"1 non-worker, 2 nationally subsidised, 3 regionally subsidised, 4 self-paying informal, 5 formal worker"
+Ward class,PSTV07,"1, 2, 3 and 9 for missing"
+Residence province,PSTV09,"Taken from the participant record, not the claim"
+Year of death,PSTV18,Populated for decedents in recent snapshot years
+Diagnosis fields,"FKL15A, FKL16, FKL17A, FKL18",Entry and primary are empty in 2015 and 2016
+Secondary diagnosis,SDX,"Multi-code string, matched with a word boundary"
+Case-mix group,FKL19A,Numeric until the end of 2016 and descriptive text afterwards
+Level of care,FKL10,"1 outpatient, 2 inpatient"
+Discharge status,FKL14,3 is death
+"Claim amount, verified and claimed",FKL48 and FKL47,"Verified amount, used for every cost figure; the claimed amount is shown beside it in the table of claimed and verified spending"
+Admission and discharge dates,FKL03 and FKL04,Length of stay is their difference
+Facility ownership,FKL07,Value dictionary mapped
+Hospital class,FKL09,Value dictionary mapped
+Referrer type,FKL28,"Value dictionary mapped, sentinel 98 excluded"

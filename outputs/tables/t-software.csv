@@ -1,0 +1,11 @@
+Component,Material,Language
+First summary tables of the claims,Cleaning and counting of the claims in the database into the summary tables,R 4.6.1
+Extra summary tables and models,Further tables and models written from the same data,R 4.6.1
+Check against published values,Recalculation of the values published by BPJS Kesehatan about the sample,R 4.6.1
+Claim rows of the cohort (comorbidity and cost),Extract of the referral claims of the cohort patients from the database,R 4.6.1
+Patient table,Patient-level table taken from the first summary step,R 4.6.1
+Comorbidity from claim rows,Comorbidity tables from the diagnosis rows of the claims,Python
+Cost on the verified amount from claim rows,Cost tables from the verified amount of the claim rows,Python
+Report,"The text, tables and figures of this paper",Quarto with Python
+Summary tables,95 comma-separated tables and the patient table,not applicable
+Database,"PostgreSQL, schema reguler",SQL

@@ -1,0 +1,16 @@
+## A.4 Code map {#sec-appendix-codemap .unnumbered}
+
+```{python}
+#| label: run-info
+#| output: asis
+# Prints the run information (author, run time in Western Indonesian Time, Python version and packages).
+print(run_info())
+```
+
+The code of the analysis is in the files listed in @tbl-codemap. All paths are relative to the analysis folder. The render needs no database: the database step and the engine run once, where the data are held.
+
+```{python}
+#| label: tbl-codemap
+#| tbl-cap: "**Code map of the analysis folder.** Each file of the analysis, what it does, what it reads and what it writes. Source: this study."
+t_codemap()
+```

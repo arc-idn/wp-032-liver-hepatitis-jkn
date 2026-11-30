@@ -1,0 +1,31 @@
+# Introduction {#sec-intro}
+
+## Liver disease and viral hepatitis in Indonesia
+
+**Liver disease and viral hepatitis cause about two million deaths a year worldwide, and Indonesia carries a large share of the global burden.** Liver disease accounts for about `{python} N.ext_liver_deaths_m` million deaths each year, or `{python} N.ext_liver_deaths_pct` of all deaths, mostly from complications of cirrhosis and from liver cancer [@devarbhavi2023]. Viral hepatitis alone causes `{python} N.ext_viral_deaths_m` million deaths a year, and ten countries including Indonesia together account for nearly two thirds of the global burden of hepatitis B and C [@who2024news]. In 2022, an estimated `{python} N.ext_hbsag_m` million people worldwide were positive for the hepatitis B surface antigen, including `{python} N.ext_hbv_dx_m` million who had been diagnosed. Only `{python} N.ext_hbv_tx_m` million of the `{python} N.ext_hbv_elig_m` million eligible for treatment were receiving treatment [@polaris2023]. The Asia-Pacific region accounted for `{python} N.ext_apac_deaths_pct` of global liver deaths in 2015, and chronic hepatitis B caused more than half of the region's cirrhosis deaths [@sarin2020]. Across the region, chronic liver disease is severely underdiagnosed, with gaps at every step of the care cascade from testing to treatment [@mak2024].
+
+In South-East Asia, including Indonesia, limited reliable epidemiological data, low public awareness, underdiagnosis and financial barriers to treatment hinder elimination of hepatitis B and C [@wait2016]. The World Health Organization's 2022 to 2030 global health sector strategies aim to end viral hepatitis B and C by 2030 [@whoghss2022]. Progress toward the goal in Indonesia depends on how many people with liver disease the health system reaches, the stage of disease at contact and the care patients receive.
+
+## The national health insurance and what it pays for
+
+**The national health insurance scheme holds the only national record of hospital care for liver disease in Indonesia.** The social security agency BPJS Kesehatan has operated *Jaminan Kesehatan Nasional* (JKN) since 2014, and JKN covers most of the population [@agustina2019; @mboi2018]. Programme managers at BPJS Kesehatan and the Ministry of Health need to know how many people with liver disease and viral hepatitis JKN serves, how advanced the disease is at first record, what care and outcomes follow, what care costs and which members are left out. Little is known from JKN claims about these questions.
+
+## What claims can and cannot show
+
+**Claims record only people who reach a covered service and only details the facility codes.** A person with liver disease appears in claims when a facility records a diagnosis code and submits a claim. People who are undiagnosed, who do not seek care or who pay outside the scheme are absent, and a test that returns a negative result produces no liver claim at all. The number of patients served is therefore a floor under the number of people with the disease, and a served rate describes access to care at least as much as the occurrence of disease. Claims contain no medicine names or laboratory results, so antiviral treatment, viral load, fibrosis stage and liver function cannot be observed directly. Claims record the pathway through the health system (primary care visit, referral, hospital outpatient clinic or admission), the diagnosis codes on each claim, length of stay, the amount paid, and the membership segment and province of the patient.
+
+The accuracy of liver disease diagnosis codes varies by setting. A Canadian validation study reported a specificity of `{python} N.ext_lapointe_spec_lo` to `{python} N.ext_lapointe_spec_hi` for a single hospital diagnostic code for cirrhosis. In the groups studied, the same study found that a cirrhosis code combined with a hospital, death or procedure code for decompensation identified decompensated cirrhosis with a sensitivity of `{python} N.ext_lapointe_dec_lo` to `{python} N.ext_lapointe_dec_hi` [@lapointe2018]. The analysis does not check codes against clinical records. Every count is therefore a count of coded claims.
+
+The BPJS Kesehatan Sample Data support a national description of care. The data contain a member sample and the sampled members' claims from 2015 to 2024. Weights project the sample to all members [@fatimah2025]. The paper describes liver disease and viral hepatitis in JKN over ten years.
+
+## Research questions
+
+The paper answers seven questions. Each question has one results section and relates to the hypotheses in @sec-framework.
+
+1. **Size, trend and composition.** How many people with liver disease does JKN serve each year, how did the number change between 2015 and 2024, and what shares of the burden do viral hepatitis, cirrhosis, hepatic failure and other chronic liver disease account for?
+2. **Profile.** Who are the patients by age, sex, membership segment and other conditions, and how do the patients differ from all JKN members?
+3. **Pathway.** Where do patients receive care (in primary care, through referral, in hospital outpatient clinics or in inpatient wards), and how do patients reach the hospital?
+4. **Stage, outcomes and continuity.** How advanced is the disease when claims record it, what happens after an admission, how often do patients die, and how continuous is specialist contact?
+5. **Geography.** Where do patients live, and how do the results change when province comes from the participant record?
+6. **Cost.** What does JKN pay for liver disease, what drives the change over time, and how concentrated is the spending?
+7. **Inequality.** How equal are access, specialist contact, advanced disease, admission and death across membership segments?
